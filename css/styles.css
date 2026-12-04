@@ -788,7 +788,7 @@ a {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(28px, 5vh, 72px) clamp(20px, 4vw, 56px) 0;
+  padding: clamp(24px, 4vh, 56px) clamp(20px, 4vw, 56px) 0;
 }
 
 .hero__grid {
@@ -796,14 +796,14 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
   gap: clamp(40px, 5vw, 72px);
-  align-items: end;
+  align-items: center;
 }
 
 .hero__copy {
   display: flex;
   flex-direction: column;
   gap: clamp(16px, 2.8vh, 28px);
-  padding-bottom: clamp(24px, 4vh, 56px);
+  padding-bottom: clamp(32px, 6vh, 72px);
 }
 
 .eyebrow {
