@@ -650,7 +650,7 @@
 
     if (!modal) return;
 
-    var defaultSub = 'Choose WhatsApp for a quick reply or send your drawings and specifications by email.';
+    var defaultSub = 'Send your sizes, drawings, or job details to our Nairobi workshop.';
     var isOpen = false;
     var lastTrigger = null;
     var closeTimer = null;
@@ -686,7 +686,7 @@
       }
       if (subEl) {
         subEl.textContent = cleanService
-          ? 'Enquiring about ' + cleanService + '. Choose WhatsApp for a quick reply or send your drawings by email.'
+          ? 'For ' + cleanService + '. Send your sizes, drawings, or job details.'
           : defaultSub;
       }
     }

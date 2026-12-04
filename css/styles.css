@@ -1698,14 +1698,6 @@ a {
   gap: clamp(36px, 5vw, 56px);
 }
 
-.contact-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 28px 48px;
-  flex-wrap: wrap;
-}
-
 .contact-info {
   display: flex;
   flex-direction: column;
@@ -1720,10 +1712,6 @@ a {
   color: var(--b-2);
   max-width: 560px;
   text-wrap: pretty;
-}
-
-.contact-header__cta {
-  flex: none;
 }
 
 .contact-details {
@@ -1811,74 +1799,70 @@ a {
 .quote-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(11, 11, 12, 0.72);
+  background: rgba(11, 11, 12, 0.56);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   opacity: 0;
-  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-theme="dark"] .quote-modal__backdrop {
+  background: rgba(0, 0, 0, 0.72);
 }
 
 .quote-modal.is-open .quote-modal__backdrop {
   opacity: 1;
 }
 
-.quote-modal__panel {
+.quote-modal__sheet {
   position: relative;
-  width: min(100%, 600px);
+  width: min(100%, 460px);
   max-height: calc(100svh - 32px);
   overflow-y: auto;
+  background: var(--a-bg);
+  color: var(--a-fg);
   border: 1px solid var(--a-line);
-  border-top: 3px solid var(--red);
-  padding: clamp(24px, 4vw, 36px);
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  box-shadow: 0 20px 36px -12px rgba(11, 11, 12, 0.28);
   opacity: 0;
-  transform: scale(0.95) translateY(8px);
+  transform: scale(0.96) translateY(6px);
   transition:
     opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
     transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.quote-modal.is-open .quote-modal__panel {
+.quote-modal.is-open .quote-modal__sheet {
   opacity: 1;
   transform: none;
 }
 
-.quote-modal__top {
+.quote-modal__head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+  padding: 28px 28px 22px;
 }
 
-.quote-modal__heading-group {
+.quote-modal__intro {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.quote-modal__kicker {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--red);
 }
 
 .quote-modal__title {
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
-  letter-spacing: var(--font-display-tracking);
-  font-size: clamp(22px, 2.8vw, 30px);
+  letter-spacing: -0.01em;
+  font-size: clamp(24px, 2.5vw, 28px);
   line-height: 1.15;
   color: var(--a-fg);
-  text-wrap: balance;
 }
 
 .quote-modal__sub {
   margin: 0;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--a-2);
   text-wrap: pretty;
 }
@@ -1887,163 +1871,140 @@ a {
   flex: none;
   width: 44px;
   height: 44px;
-  margin: -6px -6px 0 0;
+  margin: -10px -10px 0 0;
   display: grid;
   place-items: center;
   background: transparent;
-  border: 1px solid var(--a-line);
-  color: var(--a-2);
+  border: 0;
+  color: var(--a-3);
   cursor: pointer;
-  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  transition: color 160ms ease, background-color 160ms ease, transform 120ms ease-out;
 }
 
 .quote-modal__close:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
-.quote-modal__options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.quote-modal__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.quote-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
-}
-
-.quote-option {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px;
-  background: var(--a-tile);
-  border: 1px solid var(--a-line);
+  padding: 20px 28px;
+  border-top: 1px solid var(--a-line);
+  background: transparent;
   color: var(--a-fg);
-  position: relative;
-  transition:
-    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 180ms ease,
-    background-color 180ms ease;
+  transition: background-color 160ms ease, transform 120ms ease-out;
 }
 
-.quote-option:active {
-  transform: scale(0.98);
+.quote-row:active {
+  transform: scale(0.99);
 }
 
-.quote-option__icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  flex: none;
+.quote-row:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
 }
 
-.quote-option__icon--wa {
-  background: rgba(37, 211, 102, 0.14);
-  color: #1DA851;
-}
-
-[data-theme="dark"] .quote-option__icon--wa {
-  background: rgba(37, 211, 102, 0.16);
-  color: #25D366;
-}
-
-.quote-option__icon--email {
-  background: rgba(248, 3, 12, 0.10);
-  color: var(--red);
-}
-
-[data-theme="dark"] .quote-option__icon--email {
-  background: rgba(248, 3, 12, 0.16);
-}
-
-.quote-option__body {
+.quote-row__lead {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 16px;
   min-width: 0;
 }
 
-.quote-option__title {
-  font-family: var(--font-display);
-  font-weight: var(--font-display-weight);
-  font-size: 20px;
-  line-height: 1.2;
+.quote-row__icon {
+  flex: none;
+  display: block;
+}
+
+.quote-row__icon--mail {
   color: var(--a-fg);
 }
 
-.quote-option__detail {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--a-2);
+.quote-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quote-row__name {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--a-fg);
+}
+
+.quote-row__value {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--a-3);
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-.quote-option__meta {
-  font-size: 14px;
-  line-height: 1.45;
+.quote-row__arrow {
+  flex: none;
   color: var(--a-3);
-  margin-top: 4px;
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), color 160ms ease;
 }
 
-.quote-option__arrow {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  font-size: 18px;
-  color: var(--a-3);
-  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms ease;
-}
-
-.quote-modal__footer {
+.quote-modal__foot {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
-  padding-top: 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 14px 28px;
   border-top: 1px solid var(--a-line);
-  font-size: 14px;
-  color: var(--a-3);
+  background: var(--b-bg);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--b-3);
 }
 
-.quote-modal__phone {
+.quote-modal__call {
   font-weight: 600;
-  color: var(--a-fg);
-  transition: color 180ms ease;
-}
-
-.quote-modal__sep {
-  opacity: 0.5;
+  color: var(--b-fg);
+  font-variant-numeric: tabular-nums;
+  padding: 6px 0;
+  transition: color 160ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .quote-modal__close:hover {
     color: var(--a-fg);
-    border-color: var(--red);
-    background-color: var(--a-tile);
+    background-color: var(--b-bg);
   }
 
-  .quote-option--wa:hover {
-    border-color: #25D366;
-    background-color: var(--a-bg);
+  .quote-row:hover {
+    background-color: var(--b-bg);
   }
 
-  .quote-option--wa:hover .quote-option__arrow {
-    color: #1DA851;
+  .quote-row:hover .quote-row__arrow {
+    color: var(--a-fg);
     transform: translateX(4px);
   }
 
-  [data-theme="dark"] .quote-option--wa:hover .quote-option__arrow {
+  .quote-row--wa:hover .quote-row__arrow {
+    color: #1DA851;
+  }
+
+  [data-theme="dark"] .quote-row--wa:hover .quote-row__arrow {
     color: #25D366;
   }
 
-  .quote-option--email:hover {
-    border-color: var(--red);
-    background-color: var(--a-bg);
-  }
-
-  .quote-option--email:hover .quote-option__arrow {
+  .quote-row--email:hover .quote-row__arrow {
     color: var(--red);
-    transform: translateX(4px);
   }
 
-  .quote-modal__phone:hover {
+  .quote-modal__call:hover {
     color: var(--red);
   }
 }
@@ -2555,8 +2516,16 @@ a {
 }
 
 @media (max-width: 599px) {
-  .quote-modal__options {
-    grid-template-columns: minmax(0, 1fr);
+  .quote-modal__head {
+    padding: 24px 20px 18px;
+  }
+
+  .quote-row {
+    padding: 18px 20px;
+  }
+
+  .quote-modal__foot {
+    padding: 14px 20px;
   }
 }
 
