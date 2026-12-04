@@ -11,3 +11,19 @@ desktop.ini
 # Local tooling / deployment caches
 node_modules/
 .vercel/
+
+# AI agents, skills, and instruction configs (local only)
+AGENTS.md
+AGENT.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.agent/
+_agents/
+_agent/
+.claude/
+.gemini/
+.cursor/
+.cursorrules
+.windsurfrules
+.taste-skill/
