@@ -971,7 +971,7 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
   gap: clamp(40px, 6vw, 96px);
-  align-items: start;
+  align-items: center;
 }
 
 .about__copy {
@@ -991,9 +991,10 @@ a {
 
 .about__media {
   position: relative;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 3;
   width: 100%;
-  margin-top: clamp(24px, 3vw, 44px);
+  max-width: 480px;
+  justify-self: end;
   background: var(--b-line);
   overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
@@ -2473,7 +2474,8 @@ a {
   }
 
   .about__media {
-    margin-top: 0;
+    max-width: 100%;
+    justify-self: stretch;
   }
 
   .process-step {
