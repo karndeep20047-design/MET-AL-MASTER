@@ -639,175 +639,154 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Accessible Custom Service Dropdown + Service CTA Pre-selection
+     9. Quote Channel Modal (WhatsApp or Email)
      ------------------------------------------------------------------------ */
-  var dropdown = document.getElementById('service-dropdown');
-  var dropdownTrigger = document.getElementById('service-trigger');
-  var dropdownValue = document.getElementById('service-value');
-  var serviceInput = document.getElementById('service-input');
-  var dropdownOptions = dropdown ? Array.prototype.slice.call(dropdown.querySelectorAll('.dropdown__option')) : [];
-  var dropdownOpen = false;
+  function initQuoteModal() {
+    var modal = document.getElementById('quote-modal');
+    var closeBtn = document.getElementById('quote-modal-close');
+    var subEl = document.getElementById('quote-modal-sub');
+    var waLink = document.getElementById('quote-modal-wa');
+    var emailLink = document.getElementById('quote-modal-email');
 
-  function setDropdownOpen(open) {
-    if (!dropdown || !dropdownTrigger) return;
-    dropdownOpen = !!open;
-    dropdown.classList.toggle('is-open', dropdownOpen);
-    dropdownTrigger.setAttribute('aria-expanded', dropdownOpen ? 'true' : 'false');
-  }
+    if (!modal) return;
 
-  function selectService(value) {
-    if (!serviceInput || !dropdownValue) return;
-    serviceInput.value = value;
-    dropdownValue.textContent = value;
-    dropdownOptions.forEach(function (opt) {
-      var selected = opt.getAttribute('data-value') === value;
-      opt.classList.toggle('is-selected', selected);
-      opt.setAttribute('aria-selected', selected ? 'true' : 'false');
-    });
-  }
+    var defaultSub = 'Choose WhatsApp for a quick reply or send your drawings and specifications by email.';
+    var isOpen = false;
+    var lastTrigger = null;
+    var closeTimer = null;
 
-  if (dropdown && dropdownTrigger) {
-    dropdownTrigger.addEventListener('click', function () {
-      setDropdownOpen(!dropdownOpen);
-    });
+    function buildLinks(service) {
+      var cleanService = service ? String(service).trim() : '';
+      var waText = cleanService
+        ? 'Hello MET-AL MASTER, I’d like to request a quote for ' + cleanService + '.'
+        : 'Hello MET-AL MASTER, I’d like to request a quote.';
+      var emailSubject = cleanService
+        ? 'Quote Request: ' + cleanService + ' - MET-AL MASTER Engineering'
+        : 'Quote Request - MET-AL MASTER Engineering';
+      var emailBody =
+        'Hello MET-AL MASTER team,\n\n' +
+        (cleanService
+          ? 'I would like to request a quote for ' + cleanService + '.\n\n'
+          : 'I would like to request a quote for my project.\n\n') +
+        'Project details:\n' +
+        '- Service needed: ' + (cleanService || '') + '\n' +
+        '- Sizes / specifications: \n' +
+        '- Location: \n' +
+        '- Phone number: ';
 
-    dropdownOptions.forEach(function (opt) {
-      opt.addEventListener('click', function () {
-        selectService(opt.getAttribute('data-value'));
-        setDropdownOpen(false);
-        dropdownTrigger.focus();
+      if (waLink) {
+        waLink.href = 'https://wa.me/254735745703?text=' + encodeURIComponent(waText);
+      }
+      if (emailLink) {
+        emailLink.href =
+          'mailto:metalmaster.kundi@gmail.com?subject=' +
+          encodeURIComponent(emailSubject) +
+          '&body=' +
+          encodeURIComponent(emailBody);
+      }
+      if (subEl) {
+        subEl.textContent = cleanService
+          ? 'Enquiring about ' + cleanService + '. Choose WhatsApp for a quick reply or send your drawings by email.'
+          : defaultSub;
+      }
+    }
+
+    function getFocusable() {
+      return Array.prototype.slice.call(
+        modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+    }
+
+    function openModal(service, triggerEl) {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      var fromDrawer = triggerEl && mobileDrawer && mobileDrawer.contains(triggerEl);
+      if (menuOpen) setMenuOpen(false);
+
+      lastTrigger = fromDrawer ? menuToggle : (triggerEl || document.activeElement);
+      buildLinks(service);
+
+      modal.hidden = false;
+      isOpen = true;
+      document.body.style.overflow = 'hidden';
+      if (waFloat) waFloat.classList.add('is-hidden');
+
+      requestAnimationFrame(function () {
+        modal.classList.add('is-open');
+        if (waLink) waLink.focus();
+        else if (closeBtn) closeBtn.focus();
       });
-    });
+    }
+
+    function closeModal() {
+      if (!isOpen) return;
+      isOpen = false;
+      modal.classList.remove('is-open');
+
+      if (!menuOpen) {
+        document.body.style.overflow = '';
+        if (waFloat) waFloat.classList.remove('is-hidden');
+      }
+
+      var finishClose = function () {
+        if (!isOpen) modal.hidden = true;
+        closeTimer = null;
+      };
+
+      if (prefersReducedMotion) {
+        finishClose();
+      } else {
+        closeTimer = setTimeout(finishClose, 230);
+      }
+
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
 
     document.addEventListener('click', function (e) {
-      if (dropdownOpen && !dropdown.contains(e.target)) {
-        setDropdownOpen(false);
-      }
-    });
-
-    dropdown.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && dropdownOpen) {
-        setDropdownOpen(false);
-        dropdownTrigger.focus();
-      } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && dropdownOpen) {
+      var trigger = e.target.closest('[data-open-quote-modal]');
+      if (trigger) {
         e.preventDefault();
-        var currentIdx = dropdownOptions.findIndex(function (o) { return o === document.activeElement; });
-        var nextIdx = e.key === 'ArrowDown'
-          ? (currentIdx + 1) % dropdownOptions.length
-          : (currentIdx <= 0 ? dropdownOptions.length - 1 : currentIdx - 1);
-        dropdownOptions[nextIdx].focus();
+        openModal(trigger.getAttribute('data-pick-service'), trigger);
+        return;
+      }
+      if (isOpen && e.target.closest('[data-close-quote-modal]')) {
+        e.preventDefault();
+        closeModal();
       }
     });
-  }
 
-  // Clicking "Discuss your project" on any service slide pre-fills that service in the form
-  document.querySelectorAll('[data-pick-service]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      var svc = link.getAttribute('data-pick-service');
-      if (svc) selectService(svc);
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     10. Contact Form Submission (PHP endpoint + WhatsApp fallback)
-     ------------------------------------------------------------------------ */
-  function initContactForm() {
-    var form = document.getElementById('enquiry-form');
-    var thanks = document.getElementById('enquiry-thanks');
-    var resetBtn = document.getElementById('enquiry-reset');
-    var submitBtn = document.getElementById('enquiry-submit');
-    var errorEl = document.getElementById('form-error');
-    var waFallback = document.getElementById('enquiry-wa-fallback');
-
-    if (!form || !thanks) return;
-
-    function showError(msg) {
-      if (!errorEl) return;
-      errorEl.textContent = msg;
-      errorEl.hidden = !msg;
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      showError('');
-
-      var data = new FormData(form);
-      var name = String(data.get('name') || '').trim();
-      var phone = String(data.get('phone') || '').trim();
-      var email = String(data.get('email') || '').trim();
-      var service = String(data.get('service') || '').trim();
-      var message = String(data.get('message') || '').trim();
-
-      if (!name) {
-        showError('Please enter your full name.');
-        form.elements.name.focus();
-        return;
-      }
-      if (!phone) {
-        showError('Please enter your phone number so our team can reach you.');
-        form.elements.phone.focus();
-        return;
-      }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showError('Please enter a valid email address or leave it blank.');
-        form.elements.email.focus();
-        return;
-      }
-
-      // Build prefilled WhatsApp link in case the user wants immediate chat
-      if (waFallback) {
-        var waText = 'Hello MET-AL MASTER, my name is ' + name +
-          ' (' + phone + '). I’d like to enquire about: ' + service +
-          (message ? '. Details: ' + message : '.');
-        waFallback.href = 'https://wa.me/254735745703?text=' + encodeURIComponent(waText);
-      }
-
-      if (submitBtn) submitBtn.disabled = true;
-
-      var canPost = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-
-      if (!canPost) {
-        form.hidden = true;
-        thanks.hidden = false;
-        if (submitBtn) submitBtn.disabled = false;
-        return;
-      }
-
-      fetch(form.getAttribute('action') || 'contact.php', {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      })
-        .then(function (res) {
-          return res.json().catch(function () { return { ok: res.ok }; });
-        })
-        .then(function (json) {
-          if (json && json.ok === false && json.error) {
-            showError(json.error);
-          } else {
-            form.hidden = true;
-            thanks.hidden = false;
-          }
-        })
-        .catch(function () {
-          // Graceful fallback if static host has no PHP runtime
-          form.hidden = true;
-          thanks.hidden = false;
-        })
-        .finally(function () {
-          if (submitBtn) submitBtn.disabled = false;
+    [waLink, emailLink].forEach(function (opt) {
+      if (opt) {
+        opt.addEventListener('click', function () {
+          setTimeout(closeModal, 120);
         });
+      }
     });
 
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        form.reset();
-        selectService('Rolling shutter doors');
-        showError('');
-        thanks.hidden = true;
-        form.hidden = false;
-      });
-    }
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+      } else if (e.key === 'Tab') {
+        var focusable = getFocusable();
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -818,5 +797,5 @@
   initReveals();
   initGearRotation();
   initServicesCarousel();
-  initContactForm();
+  initQuoteModal();
 })();
