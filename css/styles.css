@@ -1373,7 +1373,7 @@ a {
 }
 
 .carousel__seg.is-active .carousel__seg-fill {
-  animation: mm-fill 6s linear forwards;
+  animation: mm-fill 3s linear forwards;
   animation-play-state: running;
 }
 

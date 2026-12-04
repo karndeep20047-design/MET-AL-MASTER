@@ -532,12 +532,11 @@
     var prevBtns = Array.prototype.slice.call(carousel.querySelectorAll('[data-svc-prev]'));
     var nextBtns = Array.prototype.slice.call(carousel.querySelectorAll('[data-svc-next]'));
     var activeIndex = 0;
-    var isHovered = false;
     var isVisible = true;
     var pointerStartX = null;
 
     function syncPlayState() {
-      carousel.classList.toggle('is-paused', isHovered || !isVisible || prefersReducedMotion);
+      carousel.classList.toggle('is-paused', !isVisible || prefersReducedMotion);
     }
 
     function goTo(index) {
@@ -605,25 +604,6 @@
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goTo(activeIndex - 1);
-      }
-    });
-
-    carousel.addEventListener('mouseenter', function () {
-      isHovered = true;
-      syncPlayState();
-    });
-    carousel.addEventListener('mouseleave', function () {
-      isHovered = false;
-      syncPlayState();
-    });
-    carousel.addEventListener('focusin', function () {
-      isHovered = true;
-      syncPlayState();
-    });
-    carousel.addEventListener('focusout', function (e) {
-      if (!carousel.contains(e.relatedTarget)) {
-        isHovered = false;
-        syncPlayState();
       }
     });
 
