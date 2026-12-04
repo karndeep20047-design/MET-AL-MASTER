@@ -950,11 +950,28 @@ a {
    03 · About Us
    ========================================================================== */
 
+.about__main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.5vw, 44px);
+}
+
+.about__heading {
+  font-size: clamp(24px, 3vw, 42px);
+  line-height: 1.15;
+}
+
+@media (min-width: 1180px) {
+  .about__heading {
+    white-space: nowrap;
+  }
+}
+
 .about__top {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
   gap: clamp(40px, 6vw, 96px);
-  align-items: center;
+  align-items: start;
 }
 
 .about__copy {
@@ -976,6 +993,7 @@ a {
   position: relative;
   aspect-ratio: 5 / 4;
   width: 100%;
+  margin-top: clamp(24px, 3vw, 44px);
   background: var(--b-line);
   overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
@@ -2452,6 +2470,10 @@ a {
 
   .hero__media {
     aspect-ratio: 4 / 3;
+  }
+
+  .about__media {
+    margin-top: 0;
   }
 
   .process-step {
