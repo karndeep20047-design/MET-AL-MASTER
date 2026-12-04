@@ -227,7 +227,13 @@ a {
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, gap 0.25s ease, box-shadow 0.2s ease;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease, gap 0.25s ease, box-shadow 0.2s ease, transform 0.14s ease-out;
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn--primary {
@@ -2490,7 +2496,10 @@ a {
   .theme-toggle__label,
   .btn--header,
   .header-quote,
+  .gear-bg--hero,
   .hero__blade,
+  .hero__blade-wrap,
+  .hero__scanline,
   .carousel__edge {
     display: none;
   }
@@ -2503,8 +2512,92 @@ a {
     display: flex;
   }
 
+  /* Mobile / Tablet Full-Bleed Faded Hero */
+  .hero {
+    min-height: calc(100svh - 72px);
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(96px, 16svh, 160px) clamp(20px, 5vw, 40px) clamp(36px, 6svh, 64px);
+    background-color: #0B0B0C;
+  }
+
+  .hero__grid {
+    position: static;
+    display: block;
+    width: 100%;
+  }
+
   .hero__media {
-    aspect-ratio: 4 / 3;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    aspect-ratio: auto;
+    clip-path: none;
+    background: #0B0B0C;
+  }
+
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(11, 11, 12, 0.26) 0%,
+        rgba(11, 11, 12, 0.68) 42%,
+        rgba(11, 11, 12, 0.88) 72%,
+        rgba(11, 11, 12, 0.95) 100%
+      );
+    pointer-events: none;
+  }
+
+  .hero__img {
+    object-position: 68% 28%;
+  }
+
+  .hero__copy {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 0;
+    gap: 18px;
+    max-width: 540px;
+  }
+
+  .hero .eyebrow {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .hero__title {
+    font-size: clamp(32px, 8.2vw, 52px);
+    line-height: 1.08;
+    color: #FFFFFF;
+  }
+
+  .hero__lead {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(16px, 3.8vw, 18px);
+    line-height: 1.55;
+  }
+
+  .hero__actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .hero .btn--outline {
+    color: #FFFFFF;
+    background: rgba(11, 11, 12, 0.42);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.52);
   }
 
   .about__media {
