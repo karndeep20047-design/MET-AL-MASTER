@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600&amp;family=Barlow:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0B0B0C;color:#FFFFFF;font-family:'Barlow',sans-serif;-webkit-font-smoothing:antialiased}a{color:#F8030C;text-decoration:none}a:hover{color:#FFFFFF}</style>
+</helmet>
+<div style="padding:72px 64px 120px;display:flex;flex-direction:column;gap:96px;min-width:1500px">
+  <header style="display:flex;flex-direction:column;gap:16px;max-width:900px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;color:#F8030C">MET-AL MASTER · WEBSITE · PRELOADER</span>
+    <h1 style="margin:0;font-family:'Saira',sans-serif;font-weight:600;font-size:56px;line-height:1.05">Graphite curtain → header handover</h1>
+    <p style="margin:0;font-size:19px;line-height:1.6;color:#A4A8AE;max-width:720px">Five strips, one logo, 2.4 s. The logo you see on the curtain is the same asset that sits in the header; it lands on it and hands over without a jump. Shown once per browser session.</p>
+  </header>
+
+  <section data-screen-label="Prototype" style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:20px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;color:#F8030C">01</span>
+      <h2 style="margin:0;font-family:'Saira',sans-serif;font-weight:600;font-size:32px">Animated prototype</h2>
+      <span style="font-size:16px;color:#A4A8AE">Live site, preloader forced on.</span>
+    </div>
+    <div style="display:flex;gap:48px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="width:1008px;height:630px;overflow:hidden;background:#16191D;outline:1px solid #26282C">
+          <iframe ref="{{ deskRef }}" src="Met-Al%20Master%20Website%20v2.dc.html?preloader=1" title="Desktop prototype" style="width:1440px;height:900px;border:0;transform:scale(.7);transform-origin:0 0;display:block"></iframe>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:#A4A8AE">DESKTOP · 1440 × 900</span>
+          <button type="button" onClick="{{ replayDesk }}" style="background:#F8030C;color:#FFFFFF;border:0;padding:12px 20px;font:600 14px 'Barlow',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer" style-hover="background:#C70209">↻ Replay</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="width:312px;height:675px;overflow:hidden;background:#16191D;outline:1px solid #26282C;border-radius:28px">
+          <iframe ref="{{ mobRef }}" src="Met-Al%20Master%20Website%20v2.dc.html?preloader=1" title="Mobile prototype" style="width:390px;height:844px;border:0;transform:scale(.8);transform-origin:0 0;display:block"></iframe>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:#A4A8AE">MOBILE · 390 × 844</span>
+          <button type="button" onClick="{{ replayMob }}" style="background:#F8030C;color:#FFFFFF;border:0;padding:12px 20px;font:600 14px 'Barlow',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer" style-hover="background:#C70209">↻ Replay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Storyboard" style="display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:20px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;color:#F8030C">02</span>
+      <h2 style="margin:0;font-family:'Saira',sans-serif;font-weight:600;font-size:32px">Keyframe storyboard</h2>
+      <span style="font-size:16px;color:#A4A8AE">Real renders, frozen at each timestamp.</span>
+    </div>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#A4A8AE">DESKTOP</span>
+    <div style="display:flex;gap:20px">
+      <sc-for list="{{ frames }}" as="f" hint-placeholder-count="5">
+        <div style="display:flex;flex-direction:column;gap:12px;width:432px">
+          <div style="width:432px;height:270px;overflow:hidden;background:#16191D;outline:1px solid #26282C">
+            <iframe loading="lazy" src="{{ f.src }}" title="{{ f.title }}" tabindex="-1" style="width:1440px;height:900px;border:0;transform:scale(.3);transform-origin:0 0;display:block;pointer-events:none"></iframe>
+          </div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#F8030C">{{ f.time }}</span><span style="font-family:'Saira',sans-serif;font-weight:600;font-size:17px">{{ f.title }}</span></div>
+          <span style="font-size:15px;line-height:1.5;color:#A4A8AE;text-wrap:pretty">{{ f.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#A4A8AE;margin-top:24px">MOBILE</span>
+    <div style="display:flex;gap:20px">
+      <sc-for list="{{ frames }}" as="f" hint-placeholder-count="5">
+        <div style="display:flex;flex-direction:column;gap:12px;width:234px">
+          <div style="width:234px;height:506px;overflow:hidden;background:#16191D;outline:1px solid #26282C;border-radius:20px">
+            <iframe loading="lazy" src="{{ f.src }}" title="{{ f.title }} mobile" tabindex="-1" style="width:390px;height:844px;border:0;transform:scale(.6);transform-origin:0 0;display:block;pointer-events:none"></iframe>
+          </div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#F8030C">{{ f.time }}</span><span style="font-family:'Saira',sans-serif;font-weight:600;font-size:16px">{{ f.title }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Handoff spec" style="display:flex;flex-direction:column;gap:40px;max-width:1240px">
+    <div style="display:flex;align-items:baseline;gap:20px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;color:#F8030C">03</span>
+      <h2 style="margin:0;font-family:'Saira',sans-serif;font-weight:600;font-size:32px">Handoff spec</h2>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:200px 130px 130px 1fr;gap:24px;padding:12px 0;border-bottom:1px solid #F8030C;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:#A4A8AE"><span>ELEMENT</span><span>START</span><span>DURATION</span><span>PROPERTIES · EASING</span></div>
+      <sc-for list="{{ timing }}" as="t" hint-placeholder-count="9">
+        <div style="display:grid;grid-template-columns:200px 130px 130px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid #26282C;font-size:16px;line-height:1.5">
+          <span style="font-weight:600">{{ t.el }}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:14px">{{ t.start }}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:14px">{{ t.dur }}</span>
+          <span style="color:#C9CCD0">{{ t.props }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#F8030C">LOGO GEOMETRY</span>
+        <sc-for list="{{ geo }}" as="g" hint-placeholder-count="5">
+          <div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #26282C;padding-top:12px"><span style="font-size:14px;color:#A4A8AE">{{ g.k }}</span><span style="font-size:16px;line-height:1.5">{{ g.v }}</span></div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#F8030C">TOKENS</span>
+        <sc-for list="{{ tokens }}" as="c" hint-placeholder-count="4">
+          <div style="display:flex;gap:14px;align-items:center;border-top:1px solid #26282C;padding-top:12px">
+            <span style="width:36px;height:36px;flex:none;background:{{ c.hex }};outline:1px solid #3A3C40"></span>
+            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">{{ c.name }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#A4A8AE">{{ c.hex }} · {{ c.use }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:#F8030C">BEHAVIOUR</span>
+        <sc-for list="{{ rules }}" as="r" hint-placeholder-count="6">
+          <span style="border-top:1px solid #26282C;padding-top:12px;font-size:16px;line-height:1.5;color:#C9CCD0;text-wrap:pretty">{{ r }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  deskRef = React.createRef(); mobRef = React.createRef();
+  replay(ref) { const f = ref.current; if (f) f.src = 'Met-Al%20Master%20Website%20v2.dc.html?preloader=1&r=' + Date.now(); }
+  renderVals() {
+    const base = 'Met-Al%20Master%20Website%20v2.dc.html?preloader=1&t=';
+    const frames = [
+      ['0.45', 'Logo in', 'Logo scales 85→100 %, rotates −25°→0°, fades in. Spark line drawing out from centre.'],
+      ['1.00', 'Hold', 'Logo at rest, amber spark fully drawn. Brand registers.'],
+      ['1.50', 'Mid-transition', 'Strips 1–2 gone, 3–5 still covering. Logo roughly halfway to the header.'],
+      ['1.96', 'Logo landed', 'Overlay logo sits exactly on the header logo; handover happens on this frame.'],
+      ['2.60', 'Page revealed', 'Nav and Get a Quote faded in, hero content risen 16 px into place.'],
+    ].map(([t, title, note]) => ({ time: t + 's', title, note, src: base + t }));
+    return {
+      deskRef: this.deskRef, mobRef: this.mobRef,
+      replayDesk: () => this.replay(this.deskRef), replayMob: () => this.replay(this.mobRef),
+      frames,
+      timing: [
+        { el: 'Logo (intro)', start: '0.00 s', dur: '700 ms', props: 'opacity 0→1 · scale .85→1 · rotate −25°→0° · cubic-bezier(0.16, 1, 0.3, 1)' },
+        { el: 'Spark line', start: '0.25 s', dur: '500 ms', props: 'scaleX 0→1 from centre, 120 × 2 px · cubic-bezier(0.16, 1, 0.3, 1)' },
+        { el: 'Hold', start: '0.75 s', dur: '400 ms', props: 'No motion. If the page hasn’t loaded by 1.10 s, hold here until window load (max +2.5 s).' },
+        { el: 'Spark line (out)', start: '1.15 s', dur: '200 ms', props: 'opacity 1→0 · ease-out' },
+        { el: 'Strips 1–5', start: '1.15 / 1.22 / 1.29 / 1.36 / 1.43 s', dur: '800 ms each', props: 'translateY 0→−100 % · cubic-bezier(0.77, 0, 0.18, 1) · 70 ms stagger, left→right' },
+        { el: 'Logo (move)', start: '1.15 s', dur: '800 ms', props: 'translate + scale from centre to header logo rect · cubic-bezier(0.77, 0, 0.18, 1) · stays 100 % opaque' },
+        { el: 'Logo crossfade', start: '1.75 s', dur: '200 ms', props: 'Light theme only: dark-header logo → light-bg logo, opacity crossfade' },
+        { el: 'Handover', start: '1.95 s', dur: '—', props: 'Header logo opacity 0→1 in one frame; overlay logo hidden next frame' },
+        { el: 'Nav + Get a Quote', start: '1.95 s', dur: '450 ms', props: 'opacity 0→1 · ease-out' },
+        { el: 'Hero content', start: '1.95 s', dur: '450 ms', props: 'opacity 0→1 · translateY 16 px→0 · cubic-bezier(0.2, 0.7, 0.1, 1)' },
+        { el: 'Curtain removed', start: '2.43 s', dur: '—', props: 'Overlay unmounted, scroll unlocked, sessionStorage mm-pre-seen = 1' },
+      ],
+      geo: [
+        { k: 'Asset', v: 'logo/metal-master-logo-no-tagline.svg (light theme lands on …-light-bg.svg) · aspect 1.957 : 1' },
+        { k: 'Start · desktop', v: '160 px tall (≈ 313 px wide), centred; logo + 24 px gap + spark line centred as a group' },
+        { k: 'Start · mobile', v: '120 px tall (≈ 235 px wide), centred the same way' },
+        { k: 'End · desktop', v: 'Header logo rect: 64 px tall (≈ 125 px wide), measured live via getBoundingClientRect' },
+        { k: 'End · mobile', v: 'Header logo rect: 44 px tall (≈ 86 px wide), measured live' },
+        { k: 'Transform', v: 'Overlay box = end rect, transform-origin 0 0; animates translate(dx, dy) scale(s₀) → none, so it ends pixel-exact' },
+      ],
+      tokens: [
+        { name: 'graphite-900', hex: '#16191D', use: 'curtain strips' },
+        { name: 'amber-500', hex: '#F5A524', use: 'spark line' },
+        { name: 'brand red', hex: '#F8030C', use: 'logo (unchanged)' },
+        { name: 'header black', hex: '#000000', use: 'header bar under the curtain' },
+      ],
+      rules: [
+        'Once per browser session (sessionStorage key mm-pre-seen). Add ?preloader to the URL to force it.',
+        'Strips are 20 % wide, overlapping 1 px to avoid seams. 5 strips on mobile too (78 px each at 390 px).',
+        'Logo sits above the strips, never clipped. No text, spinner or percentage.',
+        'Scroll locked and reset to top while the curtain is up; clicks pass through once strips start moving.',
+        'prefers-reduced-motion: no movement. Logo shown static, curtain fades out over 200 ms once loaded.',
+        'Diamond-plate texture overlay not used, since there’s no texture asset in the project yet. Add it at ≤ 6 % opacity once supplied.',
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

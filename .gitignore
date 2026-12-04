@@ -1,0 +1,13 @@
+# Enquiry logs & runtime storage
+storage/*.jsonl
+storage/*.log
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Local tooling / deployment caches
+node_modules/
+.vercel/
