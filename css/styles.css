@@ -993,7 +993,7 @@ a {
   position: relative;
   aspect-ratio: 4 / 3;
   width: 100%;
-  max-width: 480px;
+  max-width: 530px;
   justify-self: end;
   background: var(--b-line);
   overflow: hidden;
