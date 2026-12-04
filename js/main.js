@@ -533,10 +533,22 @@
     var nextBtns = Array.prototype.slice.call(carousel.querySelectorAll('[data-svc-next]'));
     var activeIndex = 0;
     var isVisible = true;
+    var manualPause = false;
+    var resumeTimer = null;
     var pointerStartX = null;
 
     function syncPlayState() {
-      carousel.classList.toggle('is-paused', !isVisible || prefersReducedMotion);
+      carousel.classList.toggle('is-paused', manualPause || !isVisible || prefersReducedMotion);
+    }
+
+    function pauseBriefly() {
+      manualPause = true;
+      syncPlayState();
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () {
+        manualPause = false;
+        syncPlayState();
+      }, 3000);
     }
 
     function goTo(index) {
@@ -563,11 +575,17 @@
     }
 
     prevBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () { goTo(activeIndex - 1); });
+      btn.addEventListener('click', function () {
+        goTo(activeIndex - 1);
+        pauseBriefly();
+      });
     });
 
     nextBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () { goTo(activeIndex + 1); });
+      btn.addEventListener('click', function () {
+        goTo(activeIndex + 1);
+        pauseBriefly();
+      });
     });
 
     segments.forEach(function (seg, i) {
@@ -601,9 +619,11 @@
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         goTo(activeIndex + 1);
+        pauseBriefly();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goTo(activeIndex - 1);
+        pauseBriefly();
       }
     });
 
