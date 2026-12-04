@@ -1618,13 +1618,13 @@ a {
 .trust-banner__media {
   position: absolute;
   inset: 0;
-  transform: scaleX(-1);
 }
 
 .trust-banner__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 35%;
 }
 
 .trust-banner__scrim {
@@ -2473,6 +2473,10 @@ a {
   .trust-banner__media {
     position: relative;
     height: 320px;
+  }
+
+  .trust-banner__media img {
+    object-position: 74% 30%;
   }
 
   .trust-banner__panel {
