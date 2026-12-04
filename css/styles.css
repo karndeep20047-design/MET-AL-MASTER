@@ -940,20 +940,6 @@ a {
   pointer-events: none;
 }
 
-.hero__caption {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  background-color: var(--a-bg);
-  padding: 14px 18px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--a-3);
-  pointer-events: none;
-  transition: background-color 0.5s ease, color 0.5s ease;
-}
-
 .hero__blade-wrap {
   position: relative;
   height: 40px;
