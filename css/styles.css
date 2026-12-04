@@ -768,9 +768,9 @@ a {
 }
 
 .gear-bg--hero {
-  right: -12vw;
-  top: -6vw;
-  width: min(62vw, 860px);
+  right: -8vw;
+  top: clamp(100px, 10vw, 130px);
+  width: min(44vw, 560px);
   opacity: 0.1;
 }
 
