@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Met-Al Master Engineering Ltd. | Precision Metal Fabrication in Nairobi, Kenya</title>
-  <meta name="description" content="Over 30 years of precision metal fabrication and engineering on Factory Street, Industrial Area, Nairobi. Rolling shutter doors, Bodor CNC fiber laser cutting, spiral ducting, steel doors, machining, and custom structures.">
+  <title>Met-Al Master Engineering Ltd. | Metal Fabrication &amp; Engineering in Nairobi, Kenya</title>
+  <meta name="description" content="Over 30 years of precision metal fabrication and engineering in Nairobi, Kenya. Rolling shutter doors, CNC laser cutting, spiral ducting, steel doors, machining, and custom steel structures.">
   <meta name="theme-color" content="#0B0B0C">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Met-Al Master Engineering Ltd. | Precision Engineering &amp; Fabrication">
-  <meta property="og:description" content="Masters of Consistency and Quality for over 30 years. Made-to-measure rolling shutters, CNC fiber laser cutting, spiral ducting, steel doors, and custom steel structures in Nairobi, Kenya.">
-  <meta property="og:image" content="videos/metal-master-promo-poster.webp">
+  <meta property="og:title" content="Met-Al Master Engineering Ltd. — Precision Engineering &amp; Fabrication">
+  <meta property="og:description" content="Masters of Consistency and Quality for over 30 years. Made-to-measure rolling shutters, CNC laser cutting, spiral ducting, steel doors, and custom structures in Nairobi, Kenya.">
+  <meta property="og:image" content="images/hero-workshop.webp">
   <meta property="og:locale" content="en_KE">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -21,21 +21,21 @@
   <link rel="apple-touch-icon" href="logo/favicon-192.png">
 
   <!-- Critical Asset Preloads -->
-  <link rel="preload" as="image" href="videos/metal-master-promo-poster.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-workshop.webp" fetchpriority="high">
   <link rel="preload" as="image" href="logo/metal-master-logo-no-tagline.svg">
   <link rel="preload" as="image" href="logo/metal-master-logo-no-tagline-light-bg.svg">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Saira:ital,wght@0,500;0,600;0,700;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Saira:ital,wght@0,500;0,600;1,900&display=swap" rel="stylesheet">
 
-  <!-- Anti-FOUC Theme & Preloader Cover Boot Script (Defaults to Forge Black Dark) -->
+  <!-- Anti-FOUC Theme & Preloader Cover Boot Script -->
   <script>
     (function () {
       try {
         var stored = localStorage.getItem('mm-theme');
-        var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+        var theme = (stored === 'dark' || stored === 'light') ? stored : 'light';
         var isLight = theme === 'light';
         var root = document.documentElement;
         var curtainColor = isLight ? '#16191D' : '#FFFFFF';
@@ -67,7 +67,7 @@
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Met-Al Master Engineering Ltd.",
-      "description": "Precision metal fabrication and engineering company in Nairobi, Kenya with over 30 years of experience in rolling shutter doors, CNC fiber laser cutting, spiral ducting, steel doors, machining, and custom structures.",
+      "description": "Precision metal fabrication and engineering company in Nairobi, Kenya with over 30 years of experience in rolling shutter doors, CNC laser cutting, spiral ducting, steel doors, machining, and custom structures.",
       "telephone": "+254735745703",
       "email": "metalmaster.kundi@gmail.com",
       "address": {
@@ -82,7 +82,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Preloader Curtain (once per session, or ?preloader to replay) -->
+  <!-- Preloader Curtain (shown once per session or with ?preloader) -->
   <div id="mm-preloader" class="preloader" aria-hidden="true" hidden>
     <div class="preloader__strip" style="left:0%;width:calc(20% + 1px)"></div>
     <div class="preloader__strip" style="left:20%;width:calc(20% + 1px)"></div>
@@ -98,37 +98,53 @@
     <div class="preloader__spark" data-spark></div>
   </div>
 
-  <!-- Smart Sticky Header -->
+  <!-- Sticky Smart Header -->
   <header id="site-header" class="site-header">
     <div class="site-header__inner container">
-      <div class="site-header__brand">
-        <a href="#top" id="header-logo-link" class="brand-logo" aria-label="Met-Al Master Engineering Ltd. Home">
-          <img class="brand-logo__img brand-logo__img--dark" src="logo/metal-master-logo-no-tagline.svg" alt="Met-Al Master Engineering Ltd." width="110" height="56">
-          <img class="brand-logo__img brand-logo__img--light" src="logo/metal-master-logo-no-tagline-light-bg.svg" alt="Met-Al Master Engineering Ltd." width="110" height="56">
-        </a>
+      <a href="#top" id="header-logo-link" class="brand-logo" aria-label="Met-Al Master Engineering Ltd. — Home">
+        <img class="brand-logo__img brand-logo__img--dark" src="logo/metal-master-logo-no-tagline.svg" alt="Met-Al Master Engineering Ltd." width="125" height="64">
+        <img class="brand-logo__img brand-logo__img--light" src="logo/metal-master-logo-no-tagline-light-bg.svg" alt="Met-Al Master Engineering Ltd." width="125" height="64">
+      </a>
 
-        <div class="heritage-mark" aria-label="Over 30 years of excellence">
-          <span class="heritage-mark__rule" aria-hidden="true"></span>
-          <div class="heritage-mark__text">
-            <span class="heritage-mark__num">30<span class="text-accent">+</span></span>
-            <span class="heritage-mark__label">YRS NAIROBI</span>
+      <div class="heritage-badge" aria-label="30+ years of excellence">
+        <span class="heritage-badge__rule" aria-hidden="true"></span>
+        <div class="heritage-badge__body">
+          <div class="heritage-badge__top">
+            <div class="heritage-badge__num-wrap">
+              <span class="heritage-badge__num">30</span>
+              <svg class="heritage-badge__swoosh" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mm-sw" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#F8030C" stop-opacity="0"></stop>
+                    <stop offset=".25" stop-color="#F8030C"></stop>
+                    <stop offset=".8" stop-color="#F8030C"></stop>
+                    <stop offset="1" stop-color="#F5A524"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M2 44 C 30 46, 62 26, 100 4 C 66 30, 34 46, 2 44 Z" fill="url(#mm-sw)"></path>
+              </svg>
+            </div>
+            <div class="heritage-badge__meta">
+              <span class="heritage-badge__plus">+</span>
+              <span class="heritage-badge__years">YEARS</span>
+            </div>
           </div>
+          <span class="heritage-badge__sub">OF EXCELLENCE</span>
         </div>
       </div>
 
       <nav id="header-nav" class="site-nav" aria-label="Primary navigation">
         <div class="site-nav__links">
-          <a href="#services" class="site-nav__link" data-nav-link="services">Services</a>
-          <a href="#capacity" class="site-nav__link" data-nav-link="capacity">Workshop</a>
-          <a href="#about" class="site-nav__link" data-nav-link="about">About</a>
-          <a href="#process" class="site-nav__link" data-nav-link="process">Process</a>
-          <a href="#projects" class="site-nav__link" data-nav-link="projects">Projects</a>
-          <a href="#contact" class="site-nav__link" data-nav-link="contact">Contact</a>
+          <a href="#top" class="site-nav__link">Home</a>
+          <a href="#about" class="site-nav__link">About Us</a>
+          <a href="#services" class="site-nav__link">Services</a>
+          <a href="#projects" class="site-nav__link">Projects</a>
+          <a href="#contact" class="site-nav__link">Contact</a>
         </div>
 
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch colour theme">
           <span class="theme-toggle__icon" aria-hidden="true"></span>
-          <span class="theme-toggle__label" id="theme-toggle-label">Light</span>
+          <span class="theme-toggle__label" id="theme-toggle-label">Dark</span>
         </button>
 
         <a href="#contact" class="btn btn--primary btn--header">Request a quote</a>
@@ -144,28 +160,24 @@
   <!-- Full-Screen Mobile Navigation Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
     <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
-      <a href="#services" class="mobile-drawer__link" style="--delay:50ms">
+      <a href="#about" class="mobile-drawer__link" style="--delay:60ms">
         <span class="mobile-drawer__num">01</span>
-        <span>SERVICES</span>
-      </a>
-      <a href="#capacity" class="mobile-drawer__link" style="--delay:100ms">
-        <span class="mobile-drawer__num">02</span>
-        <span>WORKSHOP CAPACITY</span>
-      </a>
-      <a href="#about" class="mobile-drawer__link" style="--delay:150ms">
-        <span class="mobile-drawer__num">03</span>
         <span>ABOUT US</span>
       </a>
-      <a href="#process" class="mobile-drawer__link" style="--delay:200ms">
-        <span class="mobile-drawer__num">04</span>
+      <a href="#services" class="mobile-drawer__link" style="--delay:120ms">
+        <span class="mobile-drawer__num">02</span>
+        <span>OUR SERVICES</span>
+      </a>
+      <a href="#process" class="mobile-drawer__link" style="--delay:180ms">
+        <span class="mobile-drawer__num">03</span>
         <span>HOW WE WORK</span>
       </a>
-      <a href="#projects" class="mobile-drawer__link" style="--delay:250ms">
-        <span class="mobile-drawer__num">05</span>
-        <span>PROJECTS</span>
+      <a href="#projects" class="mobile-drawer__link" style="--delay:240ms">
+        <span class="mobile-drawer__num">04</span>
+        <span>OUR PROJECTS</span>
       </a>
       <a href="#contact" class="mobile-drawer__link" style="--delay:300ms">
-        <span class="mobile-drawer__num">06</span>
+        <span class="mobile-drawer__num">05</span>
         <span>CONTACT US</span>
       </a>
     </nav>
@@ -182,85 +194,39 @@
   </div>
 
   <main id="main-content">
-    <!-- 01 · Architectural Split Hero + Silent Autoplay Cinema Stage -->
+    <!-- 01 · Hero -->
     <section id="top" class="hero surface-a">
       <img id="hero-gear" class="gear-bg gear-bg--hero" src="logo/metal-master-mark.svg" alt="" aria-hidden="true">
 
-      <div id="hero-inner" class="hero__container container">
-        <div class="hero__grid">
-          <div class="hero__copy">
-            <h1 class="hero__title" data-reveal>
-              Precision metal fabrication engineered to last.
-            </h1>
-
-            <p class="hero__lead" data-reveal data-delay="80">
-              Rolling shutter doors, Bodor CNC fiber laser cutting, spiral extraction ducting, precision machining, and structural steel. Measured on site and fabricated in our Factory Street workshop in Nairobi.
-            </p>
-
-            <div class="hero__actions" data-reveal data-delay="140">
-              <a href="#contact" class="btn btn--primary btn--chamfer btn--arrow">
-                <span>Request a quote</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a href="#services" class="btn btn--outline">Explore capabilities</a>
-            </div>
-
-            <dl class="hero__specs" data-reveal data-delay="200">
-              <div class="hero__spec">
-                <dt>ESTABLISHED</dt>
-                <dd>30+ Years</dd>
-              </div>
-              <div class="hero__spec">
-                <dt>PRODUCTION</dt>
-                <dd>100% In-House</dd>
-              </div>
-              <div class="hero__spec">
-                <dt>WORKSHOP</dt>
-                <dd>Factory St, Nairobi</dd>
-              </div>
-            </dl>
+      <div id="hero-inner" class="hero__grid container">
+        <div class="hero__copy">
+          <div class="eyebrow" data-reveal>
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            <span>30+ YEARS OF EXPERIENCE · NAIROBI, KENYA</span>
           </div>
 
-          <!-- Cinematic Autoplay Stage (Cutpart-inspired beveled frame + integrated action bar) -->
-          <div class="hero__stage" data-reveal data-delay="120">
-            <div class="hero__video-frame">
-              <video
-                id="hero-promo-video"
-                class="hero__video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="videos/metal-master-promo-poster.webp"
-                width="960"
-                height="540"
-                aria-label="Workshop showcase: Bodor CNC fiber laser cutting steel panels, residential CNC sliding gates, commercial rolling shutters, lathe machining, spiral ducting, and structural steel mezzanines">
-                <source src="videos/metal-master-promo.mp4" type="video/mp4">
-              </video>
+          <h1 class="hero__title">
+            <span data-reveal data-delay="80">PRECISION ENGINEERING AND FABRICATION</span>
+            <span class="text-accent" data-reveal data-delay="200">YOU CAN RELY ON.</span>
+          </h1>
 
-              <button type="button" id="video-toggle" class="video-toggle" aria-label="Pause showcase video" aria-pressed="false">
-                <svg class="video-toggle__icon video-toggle__icon--pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <rect x="6" y="4" width="4" height="16"></rect>
-                  <rect x="14" y="4" width="4" height="16"></rect>
-                </svg>
-                <svg class="video-toggle__icon video-toggle__icon--play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="6,4 20,12 6,20"></polygon>
-                </svg>
-              </button>
-            </div>
+          <p class="hero__lead" data-reveal data-delay="420">
+            From rolling shutters and CNC laser cutting to industrial ducting and custom fabrication, we handle projects of different sizes and requirements.
+          </p>
 
-            <div class="hero__stage-bar">
-              <div class="hero__stage-meta">
-                <span class="hero__stage-dot" aria-hidden="true"></span>
-                <span>LIVE WORKSHOP REEL · BODOR CNC LASER &amp; FABRICATION</span>
-              </div>
-              <a href="#contact" class="hero__stage-cta">
-                <span>Start a build</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
+          <div class="hero__actions" data-reveal data-delay="500">
+            <a href="#contact" class="btn btn--primary btn--arrow">
+              <span>Request a quote</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#services" class="btn btn--outline">Explore our services</a>
           </div>
+        </div>
+
+        <div class="hero__media" data-reveal data-delay="200">
+          <img class="hero__img" src="images/hero-workshop.webp" alt="Welder fabricating steel with sparks in the Met-Al Master workshop" width="1200" height="800" decoding="async" fetchpriority="high">
+          <div class="hero__scanline" aria-hidden="true"></div>
+          <div class="hero__caption">OVER 30 YEARS OF EXPERIENCE</div>
         </div>
       </div>
 
@@ -269,330 +235,317 @@
       </div>
     </section>
 
-    <!-- 02 · Interactive Full-Width Capabilities Directory (x3D-Print + Estateo Architecture) -->
-    <section id="services" class="section surface-b" data-spy="services">
+    <!-- 02 · Services Marquee Ticker -->
+    <div class="ticker" aria-label="Core capabilities">
+      <div id="ticker-track" class="ticker__track">
+        <!-- Items repeated twice for seamless continuous scrolling -->
+        <div class="ticker__item"><span>METAL FABRICATION</span><img src="logo/metal-master-mark-black.svg" alt="" aria-hidden="true"></div>
+        <div class="ticker__item"><span>ROLLING SHUTTERS</span><img src="logo/metal-master-mark-black.svg" alt="" aria-hidden="true"></div>
+        <div class="ticker__item"><span>CNC LASER CUTTING</span><img src="logo/metal-master-mark-black.svg" alt="" aria-hidden="true"></div>
+        <div class="ticker__item"><span>PRECISION MACHINING</span><img src="logo/metal-master-mark-black.svg" alt="" aria-hidden="true"></div>
+        <div class="ticker__item"><span>SPIRAL DUCTING</span><img src="logo/metal-master-mark-black.svg" alt="" aria-hidden="true"></div>
+        <div class="ticker__item"><span>EXTRACTION SYSTEMS</span><img src="logo/metal-master-mark-black.svg" alt="" aria-hidden="true"></div>
+        <div class="ticker__item"><span>MACHINERY REPAIRS</span><img src="logo/metal-master-mark-black.svg" alt="" aria-hidden="true"></div>
+        <div class="ticker__item"><span>CUSTOM STRUCTURES</span><img src="logo/metal-master-mark-black.svg" alt="" aria-hidden="true"></div>
+
+        <div class="ticker__item" aria-hidden="true"><span>METAL FABRICATION</span><img src="logo/metal-master-mark-black.svg" alt=""></div>
+        <div class="ticker__item" aria-hidden="true"><span>ROLLING SHUTTERS</span><img src="logo/metal-master-mark-black.svg" alt=""></div>
+        <div class="ticker__item" aria-hidden="true"><span>CNC LASER CUTTING</span><img src="logo/metal-master-mark-black.svg" alt=""></div>
+        <div class="ticker__item" aria-hidden="true"><span>PRECISION MACHINING</span><img src="logo/metal-master-mark-black.svg" alt=""></div>
+        <div class="ticker__item" aria-hidden="true"><span>SPIRAL DUCTING</span><img src="logo/metal-master-mark-black.svg" alt=""></div>
+        <div class="ticker__item" aria-hidden="true"><span>EXTRACTION SYSTEMS</span><img src="logo/metal-master-mark-black.svg" alt=""></div>
+        <div class="ticker__item" aria-hidden="true"><span>MACHINERY REPAIRS</span><img src="logo/metal-master-mark-black.svg" alt=""></div>
+        <div class="ticker__item" aria-hidden="true"><span>CUSTOM STRUCTURES</span><img src="logo/metal-master-mark-black.svg" alt=""></div>
+      </div>
+    </div>
+
+    <!-- 03 · About Us -->
+    <section id="about" class="section surface-b">
+      <div class="container section__stack section__stack--lg">
+        <div class="about__top">
+          <div class="about__copy">
+            <h2 class="section__heading section__heading--xl" data-reveal data-delay="80">
+              Over 30 years of experience <span class="text-accent">in engineering and fabrication.</span>
+            </h2>
+            <p class="about__text" data-reveal data-delay="160">
+              MET-AL MASTER Engineering Ltd. is an established engineering and fabrication company based in Nairobi, Kenya.
+            </p>
+            <p class="about__text" data-reveal data-delay="200">
+              For over 30 years, we have worked on projects ranging from rolling shutter doors and custom fabrication to industrial extraction and ventilation systems.
+            </p>
+            <p class="about__text" data-reveal data-delay="240">
+              We bring together practical experience, skilled workmanship and the right equipment to deliver products and services that meet our customers’ requirements.
+            </p>
+            <p class="about__text" data-reveal data-delay="280">
+              Whether you need a single product, custom fabrication or an industrial installation, our team is ready to help.
+            </p>
+          </div>
+
+          <div class="about__media" data-reveal data-delay="140">
+            <img class="about__img" src="images/about-team.webp" alt="Met-Al Master Engineering team member on site" loading="lazy" decoding="async">
+            <div class="about__badge" aria-hidden="true">
+              <span class="about__badge-num">30+</span>
+              <span class="about__badge-label">YEARS OF<br>EXPERIENCE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card" data-reveal data-delay="0">
+            <h3 class="value-card__title">EXPERIENCE</h3>
+            <p class="value-card__body">Over 30 years of practical experience in metal fabrication and engineering.</p>
+          </article>
+          <article class="value-card" data-reveal data-delay="90">
+            <h3 class="value-card__title">QUALITY WORKMANSHIP</h3>
+            <p class="value-card__body">We pay attention to the materials, construction and finish of every job.</p>
+          </article>
+          <article class="value-card" data-reveal data-delay="180">
+            <h3 class="value-card__title">MADE TO YOUR REQUIREMENTS</h3>
+            <p class="value-card__body">We work with your specifications to deliver solutions that suit your needs.</p>
+          </article>
+          <article class="value-card" data-reveal data-delay="270">
+            <h3 class="value-card__title">ONGOING SUPPORT</h3>
+            <p class="value-card__body">We provide installation, repairs and maintenance to keep your products and equipment working.</p>
+          </article>
+        </div>
+
+        <div class="clients-strip" data-reveal>
+          <span class="clients-strip__label">WHO WE WORK WITH</span>
+          <ul class="clients-strip__list">
+            <li>Individuals</li>
+            <li>Contractors</li>
+            <li>Architects &amp; engineers</li>
+            <li>Property developers</li>
+            <li>Manufacturers</li>
+            <li>Businesses</li>
+            <li>Institutions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Stats Band -->
+    <section class="stats-band" aria-label="Company highlights">
+      <div class="stats-band__slash stats-band__slash--wide" aria-hidden="true"></div>
+      <div class="stats-band__slash stats-band__slash--thin" aria-hidden="true"></div>
+      <div class="container stats-band__grid">
+        <h2 class="stats-band__heading" data-reveal>Masters of Consistency and Quality for Over 30 Years</h2>
+        <div class="stats-band__metrics">
+          <div class="stat-item" data-reveal data-delay="100">
+            <span class="stat-item__num">30+</span>
+            <span class="stat-item__label">Years of hands-on fabrication experience</span>
+          </div>
+          <div class="stat-item" data-reveal data-delay="200">
+            <span class="stat-item__num">100%</span>
+            <span class="stat-item__label">Made and installed by our own team</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Services Carousel -->
+    <section id="services" class="section surface-a">
       <div class="container section__stack">
         <div class="section__header-split">
-          <h2 class="section__heading" data-reveal>
-            Eight workshop disciplines under one roof.
+          <h2 class="section__heading" data-reveal data-delay="80">
+            Engineering services <span class="text-accent">for different needs.</span>
           </h2>
-          <p class="section__intro section__intro--b" data-reveal data-delay="80">
-            Select any service to inspect real workshop builds, material specifications, and turnaround scope. Everything is cut, welded, finished, and installed by our own Nairobi crew.
+          <p class="section__intro" data-reveal data-delay="160">
+            We offer a range of fabrication and engineering services, handling everything from individual products to specialised industrial projects.
           </p>
         </div>
 
-        <div id="capability-explorer" class="cap-explorer" data-reveal data-delay="100">
-          <!-- Left: Full 8-Row Interactive Capability List (Accordion on Mobile) -->
-          <div class="cap-list" role="tablist" aria-label="Met-Al Master fabrication services">
-            <!-- 01 -->
-            <div class="cap-item is-active" data-cap-index="0">
-              <button type="button" class="cap-row" role="tab" aria-selected="true" aria-controls="cap-panel-0" id="cap-tab-0">
-                <span class="cap-row__num">01</span>
-                <span class="cap-row__title">General Metal Fabrication</span>
-                <span class="cap-row__tag">CUTTING · BENDING · WELDING</span>
-                <span class="cap-row__arrow" aria-hidden="true">→</span>
-              </button>
-              <div class="cap-drawer" id="cap-panel-0" role="region" aria-labelledby="cap-tab-0">
-                <div class="cap-drawer__inner">
-                  <img src="images/svc-0.webp" alt="Fabricator grinding and cutting heavy steel in the workshop" width="1280" height="720" loading="lazy" decoding="async">
-                  <p>Cutting, bending, MIG/TIG welding, and assembly to produce bespoke mild-steel, galvanised, and stainless components built strictly to your drawings and measurements.</p>
-                  <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="General metal fabrication">
-                    <span>Quote this service</span><span aria-hidden="true">→</span>
-                  </a>
-                </div>
+        <div id="services-carousel" class="carousel" data-reveal data-delay="120" role="region" aria-roledescription="carousel" aria-label="Engineering services">
+          <div class="carousel__stage">
+            <div id="services-viewport" class="carousel__viewport" tabindex="0" aria-live="polite">
+              <div id="services-track" class="carousel__track">
+                <!-- Slide 01 -->
+                <article class="carousel__slide is-active" data-slide="0" aria-hidden="false">
+                  <div class="carousel__media">
+                    <div class="carousel__media-inner">
+                      <img src="images/svc-0.webp" alt="General metal fabrication — cutting and grinding steel in the workshop" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="carousel__content">
+                    <span class="carousel__counter">01 / 08</span>
+                    <h3 class="carousel__title">GENERAL METAL FABRICATION</h3>
+                    <p class="carousel__body">We handle cutting, bending, welding and assembly to produce custom metal products and components based on your specifications.</p>
+                    <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="General metal fabrication">
+                      <span>Discuss your project</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Slide 02 -->
+                <article class="carousel__slide" data-slide="1" aria-hidden="true">
+                  <div class="carousel__media">
+                    <div class="carousel__media-inner">
+                      <img src="images/svc-1.webp" alt="Rolling shutter doors for shops, warehouses and commercial premises" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="carousel__content">
+                    <span class="carousel__counter">02 / 08</span>
+                    <h3 class="carousel__title">ROLLING SHUTTER DOORS</h3>
+                    <p class="carousel__body">We manufacture, supply, install and repair manual and automated rolling shutters for shops, warehouses, godowns and commercial premises.</p>
+                    <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Rolling shutter doors">
+                      <span>Discuss your project</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Slide 03 -->
+                <article class="carousel__slide" data-slide="2" aria-hidden="true">
+                  <div class="carousel__media">
+                    <div class="carousel__media-inner">
+                      <img src="images/svc-2.webp" alt="Steel doors, gates, grills and custom metalwork" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="carousel__content">
+                    <span class="carousel__counter">03 / 08</span>
+                    <h3 class="carousel__title">STEEL DOORS &amp; CUSTOM METALWORK</h3>
+                    <p class="carousel__body">We make security doors, gates, grills and other custom metal products to suit your space, design and requirements.</p>
+                    <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Steel doors & custom metalwork">
+                      <span>Discuss your project</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Slide 04 -->
+                <article class="carousel__slide" data-slide="3" aria-hidden="true">
+                  <div class="carousel__media">
+                    <div class="carousel__media-inner">
+                      <img src="images/svc-3.webp" alt="Spiral ducting, centrifugal blowers and industrial extraction systems" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="carousel__content">
+                    <span class="carousel__counter">04 / 08</span>
+                    <h3 class="carousel__title">SPIRAL DUCTING &amp; EXTRACTION SYSTEMS</h3>
+                    <p class="carousel__body">We manufacture and install spiral ducting, centrifugal blowers and extraction systems for commercial kitchens, factories and industrial facilities.</p>
+                    <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Spiral ducting & extraction">
+                      <span>Discuss your project</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Slide 05 -->
+                <article class="carousel__slide" data-slide="4" aria-hidden="true">
+                  <div class="carousel__media">
+                    <div class="carousel__media-inner">
+                      <img src="images/svc-4.webp" alt="Precision CNC laser cutting for panels and custom metal parts" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="carousel__content">
+                    <span class="carousel__counter">05 / 08</span>
+                    <h3 class="carousel__title">CNC LASER CUTTING</h3>
+                    <p class="carousel__body">We provide precision laser cutting for metal components, panels and custom designs. Bring us your drawings or discuss your requirements with our team.</p>
+                    <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="CNC laser cutting">
+                      <span>Discuss your project</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Slide 06 -->
+                <article class="carousel__slide" data-slide="5" aria-hidden="true">
+                  <div class="carousel__media">
+                    <div class="carousel__media-inner">
+                      <img src="images/svc-4.webp" alt="Precision machining and engineering of custom metal components" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="carousel__content">
+                    <span class="carousel__counter">06 / 08</span>
+                    <h3 class="carousel__title">PRECISION MACHINING &amp; ENGINEERING</h3>
+                    <p class="carousel__body">We undertake machining and precision engineering work to produce components and parts for different applications.</p>
+                    <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Precision machining">
+                      <span>Discuss your project</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Slide 07 -->
+                <article class="carousel__slide" data-slide="6" aria-hidden="true">
+                  <div class="carousel__media">
+                    <div class="carousel__media-inner">
+                      <img src="images/svc-5.webp" alt="Industrial machinery repair, servicing and maintenance tools" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="carousel__content">
+                    <span class="carousel__counter">07 / 08</span>
+                    <h3 class="carousel__title">MACHINERY REPAIRS &amp; MAINTENANCE</h3>
+                    <p class="carousel__body">We repair, service and maintain industrial machinery to help keep your equipment in good working condition.</p>
+                    <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Machinery repairs & maintenance">
+                      <span>Discuss your project</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Slide 08 -->
+                <article class="carousel__slide" data-slide="7" aria-hidden="true">
+                  <div class="carousel__media">
+                    <div class="carousel__media-inner">
+                      <img src="images/svc-6.webp" alt="Custom steel structures, staircases, platforms and frames" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                  <div class="carousel__content">
+                    <span class="carousel__counter">08 / 08</span>
+                    <h3 class="carousel__title">CUSTOM STRUCTURES</h3>
+                    <p class="carousel__body">We fabricate customised structures, including staircases, platforms, frames and other components based on your project requirements.</p>
+                    <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Custom structures">
+                      <span>Discuss your project</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
               </div>
             </div>
 
-            <!-- 02 -->
-            <div class="cap-item" data-cap-index="1">
-              <button type="button" class="cap-row" role="tab" aria-selected="false" aria-controls="cap-panel-1" id="cap-tab-1">
-                <span class="cap-row__num">02</span>
-                <span class="cap-row__title">Rolling Shutter Doors</span>
-                <span class="cap-row__tag">MANUAL · MOTORISED · REPAIRS</span>
-                <span class="cap-row__arrow" aria-hidden="true">→</span>
-              </button>
-              <div class="cap-drawer" id="cap-panel-1" role="region" aria-labelledby="cap-tab-1">
-                <div class="cap-drawer__inner">
-                  <img src="images/svc-1.webp" alt="Heavy-duty charcoal powder-coated motorised steel rolling shutter door on a commercial facade" width="1280" height="720" loading="lazy" decoding="async">
-                  <p>Custom-built manual and motorised rolling shutters for shops, warehouses, godowns, and loading bays. Galvanised or powder-coated slats, installed and serviced on schedule.</p>
-                  <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Rolling shutter doors">
-                    <span>Quote this service</span><span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 03 -->
-            <div class="cap-item" data-cap-index="2">
-              <button type="button" class="cap-row" role="tab" aria-selected="false" aria-controls="cap-panel-2" id="cap-tab-2">
-                <span class="cap-row__num">03</span>
-                <span class="cap-row__title">Steel Doors &amp; Custom Gates</span>
-                <span class="cap-row__tag">SECURITY · CNC INFILLS · GRILLS</span>
-                <span class="cap-row__arrow" aria-hidden="true">→</span>
-              </button>
-              <div class="cap-drawer" id="cap-panel-2" role="region" aria-labelledby="cap-tab-2">
-                <div class="cap-drawer__inner">
-                  <img src="images/svc-2.webp" alt="Matte black mild steel sliding gate and pedestrian door with CNC laser-cut geometric scrollwork panels" width="1280" height="720" loading="lazy" decoding="async">
-                  <p>Heavy-gauge residential sliding gates, pedestrian security doors, and burglar-proof grills fabricated to the exact opening with optional laser-cut steel panels and motor prep.</p>
-                  <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Steel doors & custom metalwork">
-                    <span>Quote this service</span><span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 04 -->
-            <div class="cap-item" data-cap-index="3">
-              <button type="button" class="cap-row" role="tab" aria-selected="false" aria-controls="cap-panel-3" id="cap-tab-3">
-                <span class="cap-row__num">04</span>
-                <span class="cap-row__title">Spiral Ducting &amp; Extraction</span>
-                <span class="cap-row__tag">KITCHENS · FACTORIES · BLOWERS</span>
-                <span class="cap-row__arrow" aria-hidden="true">→</span>
-              </button>
-              <div class="cap-drawer" id="cap-panel-3" role="region" aria-labelledby="cap-tab-3">
-                <div class="cap-drawer__inner">
-                  <img src="images/svc-3.webp" alt="Galvanised steel spiral ducting runs, flanged elbows, and centrifugal extraction blower mounted under a commercial ceiling" width="1280" height="720" loading="lazy" decoding="async">
-                  <p>Galvanised and stainless spiral ducting, segmented elbows, extraction hoods, and centrifugal blowers fabricated and installed for commercial kitchens and industrial plants.</p>
-                  <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Spiral ducting & extraction">
-                    <span>Quote this service</span><span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 05 -->
-            <div class="cap-item" data-cap-index="4">
-              <button type="button" class="cap-row" role="tab" aria-selected="false" aria-controls="cap-panel-4" id="cap-tab-4">
-                <span class="cap-row__num">05</span>
-                <span class="cap-row__title">CNC Fiber Laser Cutting</span>
-                <span class="cap-row__tag">BODOR LASER · PANELS · PARTS</span>
-                <span class="cap-row__arrow" aria-hidden="true">→</span>
-              </button>
-              <div class="cap-drawer" id="cap-panel-4" role="region" aria-labelledby="cap-tab-4">
-                <div class="cap-drawer__inner">
-                  <img src="images/svc-4.webp" alt="Bodor CNC fiber laser head cutting an intricate scrollwork medallion steel sheet with bright sparks" width="1280" height="720" loading="lazy" decoding="async">
-                  <p>High-accuracy CNC fiber laser cutting on our in-house Bodor bed for decorative gate panels, architectural screens, brackets, and repeat industrial parts straight from your CAD drawing.</p>
-                  <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="CNC laser cutting">
-                    <span>Quote this service</span><span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 06 -->
-            <div class="cap-item" data-cap-index="5">
-              <button type="button" class="cap-row" role="tab" aria-selected="false" aria-controls="cap-panel-5" id="cap-tab-5">
-                <span class="cap-row__num">06</span>
-                <span class="cap-row__title">Precision Machining</span>
-                <span class="cap-row__tag">LATHE · MILLING · GEARS · SHAFTS</span>
-                <span class="cap-row__arrow" aria-hidden="true">→</span>
-              </button>
-              <div class="cap-drawer" id="cap-panel-5" role="region" aria-labelledby="cap-tab-5">
-                <div class="cap-drawer__inner">
-                  <img src="images/svc-5.webp" alt="Precision-machined solid steel gear clamped inside a heavy industrial lathe chuck with curled steel shavings" width="1280" height="720" loading="lazy" decoding="async">
-                  <p>Turning, milling, boring, and custom gear and shaft fabrication to tight mechanical tolerances for industrial equipment, plant spares, and bespoke engineering assemblies.</p>
-                  <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Precision machining">
-                    <span>Quote this service</span><span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 07 -->
-            <div class="cap-item" data-cap-index="6">
-              <button type="button" class="cap-row" role="tab" aria-selected="false" aria-controls="cap-panel-6" id="cap-tab-6">
-                <span class="cap-row__num">07</span>
-                <span class="cap-row__title">Machinery Repairs &amp; Servicing</span>
-                <span class="cap-row__tag">GEARBOXES · MOTORS · PLANT UPKEEP</span>
-                <span class="cap-row__arrow" aria-hidden="true">→</span>
-              </button>
-              <div class="cap-drawer" id="cap-panel-6" role="region" aria-labelledby="cap-tab-6">
-                <div class="cap-drawer__inner">
-                  <img src="images/svc-6.webp" alt="Kenyan mechanical technician calibrating an industrial gearbox and motor assembly with Vernier calipers" width="1280" height="720" loading="lazy" decoding="async">
-                  <p>Diagnostics, worn-part machining, structural re-welding, and preventive servicing for factory machinery, gearboxes, and shutter motors to minimise operational downtime.</p>
-                  <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Machinery repairs & maintenance">
-                    <span>Quote this service</span><span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 08 -->
-            <div class="cap-item" data-cap-index="7">
-              <button type="button" class="cap-row" role="tab" aria-selected="false" aria-controls="cap-panel-7" id="cap-tab-7">
-                <span class="cap-row__num">08</span>
-                <span class="cap-row__title">Custom Steel Structures</span>
-                <span class="cap-row__tag">MEZZANINES · STAIRCASES · FRAMES</span>
-                <span class="cap-row__arrow" aria-hidden="true">→</span>
-              </button>
-              <div class="cap-drawer" id="cap-panel-7" role="region" aria-labelledby="cap-tab-7">
-                <div class="cap-drawer__inner">
-                  <img src="images/svc-7.webp" alt="Charcoal structural steel mezzanine floor with wide-flange I-beams and welded steel staircase in a commercial warehouse" width="1280" height="720" loading="lazy" decoding="async">
-                  <p>Load-bearing mezzanine floors, spiral and straight steel staircases, walkways, handrails, and custom structural frames engineered, fabricated, and erected on site.</p>
-                  <a href="#contact" class="btn btn--primary btn--arrow" data-pick-service="Custom structures">
-                    <span>Quote this service</span><span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+            <button type="button" class="carousel__edge carousel__edge--prev" data-svc-prev aria-label="Previous service">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"></path></svg>
+            </button>
+            <button type="button" class="carousel__edge carousel__edge--next" data-svc-next aria-label="Next service">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"></path></svg>
+            </button>
           </div>
 
-          <!-- Right: Sticky Live Preview Stage (Desktop >= 1024px) -->
-          <aside class="cap-stage" aria-live="polite">
-            <div class="cap-stage__media">
-              <img id="cap-stage-img" src="images/svc-0.webp" alt="Fabricator grinding and cutting heavy steel in the workshop" width="1280" height="720">
-              <span id="cap-stage-counter" class="cap-stage__counter">01 / 08</span>
+          <div class="carousel__controls">
+            <button type="button" class="carousel__inline-btn" data-svc-prev aria-label="Previous service">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"></path></svg>
+            </button>
+
+            <div class="carousel__segments" role="tablist" aria-label="Choose a service">
+              <button type="button" class="carousel__seg is-active" data-svc-goto="0" role="tab" aria-selected="true" aria-label="General Metal Fabrication"><span class="carousel__seg-bar"><span class="carousel__seg-fill"></span></span></button>
+              <button type="button" class="carousel__seg" data-svc-goto="1" role="tab" aria-selected="false" aria-label="Rolling Shutter Doors"><span class="carousel__seg-bar"><span class="carousel__seg-fill"></span></span></button>
+              <button type="button" class="carousel__seg" data-svc-goto="2" role="tab" aria-selected="false" aria-label="Steel Doors &amp; Custom Metalwork"><span class="carousel__seg-bar"><span class="carousel__seg-fill"></span></span></button>
+              <button type="button" class="carousel__seg" data-svc-goto="3" role="tab" aria-selected="false" aria-label="Spiral Ducting &amp; Extraction Systems"><span class="carousel__seg-bar"><span class="carousel__seg-fill"></span></span></button>
+              <button type="button" class="carousel__seg" data-svc-goto="4" role="tab" aria-selected="false" aria-label="CNC Laser Cutting"><span class="carousel__seg-bar"><span class="carousel__seg-fill"></span></span></button>
+              <button type="button" class="carousel__seg" data-svc-goto="5" role="tab" aria-selected="false" aria-label="Precision Machining &amp; Engineering"><span class="carousel__seg-bar"><span class="carousel__seg-fill"></span></span></button>
+              <button type="button" class="carousel__seg" data-svc-goto="6" role="tab" aria-selected="false" aria-label="Machinery Repairs &amp; Maintenance"><span class="carousel__seg-bar"><span class="carousel__seg-fill"></span></span></button>
+              <button type="button" class="carousel__seg" data-svc-goto="7" role="tab" aria-selected="false" aria-label="Custom Structures"><span class="carousel__seg-bar"><span class="carousel__seg-fill"></span></span></button>
             </div>
-            <div class="cap-stage__body">
-              <span id="cap-stage-tag" class="cap-stage__tag">CUTTING · BENDING · WELDING</span>
-              <h3 id="cap-stage-title" class="cap-stage__title">General Metal Fabrication</h3>
-              <p id="cap-stage-desc" class="cap-stage__desc">Cutting, bending, MIG/TIG welding, and assembly to produce bespoke mild-steel, galvanised, and stainless components built strictly to your drawings and measurements.</p>
-              <div class="cap-stage__footer">
-                <a id="cap-stage-cta" href="#contact" class="btn btn--primary btn--arrow" data-pick-service="General metal fabrication">
-                  <span>Quote this service</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-                <span class="cap-stage__note">Site visit &amp; measurements available</span>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
 
-    <!-- 03 · Workshop Capacity & Standards Matrix (x3D-Print + Arcenergy + KEEN.TAC) -->
-    <section id="capacity" class="capacity-band" data-spy="capacity">
-      <div class="container capacity-band__stack">
-        <div class="capacity-band__top">
-          <div class="capacity-band__intro" data-reveal>
-            <h2 class="capacity-band__heading">Built for demanding commercial and industrial tolerances.</h2>
-            <p class="capacity-band__lead">
-              Every opening, panel, duct run, and steel frame is measured against the site and checked for weld integrity and finish before leaving Factory Street.
-            </p>
-          </div>
-
-          <div class="capacity-band__proof" data-reveal data-delay="100">
-            <div class="capacity-band__macro">
-              <img src="images/craft-detail.webp" alt="Macro detail of freshly machined dark brushed steel helical gear and TIG-welded steel flange" width="1280" height="720" loading="lazy" decoding="async">
-            </div>
-            <div class="capacity-band__kpis">
-              <div class="kpi">
-                <span class="kpi__num">30+</span>
-                <span class="kpi__label">Years of hands-on fabrication</span>
-              </div>
-              <div class="kpi">
-                <span class="kpi__num">100%</span>
-                <span class="kpi__label">Fabricated &amp; fitted by our crew</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="capacity-matrix" data-reveal data-delay="140">
-          <div class="capacity-col">
-            <h3 class="capacity-col__title">Doors &amp; Perimeter Security</h3>
-            <ul class="capacity-col__list">
-              <li><span>Rolling Shutter Doors</span><span>Manual &amp; Motorised</span></li>
-              <li><span>Heavy-Gauge Steel Doors</span><span>Custom Frame</span></li>
-              <li><span>Sliding &amp; Swing Gates</span><span>Site Measured</span></li>
-              <li><span>Burglar-Proof Grills</span><span>Mild Steel</span></li>
-            </ul>
-          </div>
-
-          <div class="capacity-col">
-            <h3 class="capacity-col__title">CNC Laser &amp; Machining</h3>
-            <ul class="capacity-col__list">
-              <li><span>Bodor Fiber Laser Bed</span><span>DXF / Custom Art</span></li>
-              <li><span>Decorative Gate Infills</span><span>Mild &amp; Stainless</span></li>
-              <li><span>Lathe &amp; Mill Components</span><span>Shafts &amp; Gears</span></li>
-              <li><span>Industrial Machine Repair</span><span>On-Site &amp; Shop</span></li>
-            </ul>
-          </div>
-
-          <div class="capacity-col">
-            <h3 class="capacity-col__title">Ducting &amp; Steel Structures</h3>
-            <ul class="capacity-col__list">
-              <li><span>Spiral Ducting Runs</span><span>Galvanised / SS</span></li>
-              <li><span>Centrifugal Extraction</span><span>Kitchens &amp; Plants</span></li>
-              <li><span>Mezzanine Platforms</span><span>Structural I-Beam</span></li>
-              <li><span>Staircases &amp; Handrails</span><span>Custom Welded</span></li>
-            </ul>
+            <button type="button" class="carousel__inline-btn" data-svc-next aria-label="Next service">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"></path></svg>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 · About Us & Workshop Values (Famaash + ARMED Craft Discipline) -->
-    <section id="about" class="section surface-a" data-spy="about">
-      <div class="container section__stack section__stack--lg">
-        <div class="about__grid">
-          <div class="about__copy">
-            <h2 class="section__heading" data-reveal>
-              Measured on site. Built in our Nairobi workshop.
-            </h2>
-            <p class="about__text" data-reveal data-delay="60">
-              MET-AL MASTER Engineering Ltd. has operated from Factory Street in Nairobi’s Industrial Area for over 30 years, serving homes, commercial buildings, and manufacturing plants across Kenya.
-            </p>
-            <p class="about__text" data-reveal data-delay="120">
-              We do not outsource fabrication or hand you off to third-party installers. The same experienced team that measures your opening cuts the steel, checks every weld, fits the finished work, and returns whenever servicing is required.
-            </p>
-
-            <div class="sectors-bar" data-reveal data-delay="180">
-              <span class="sectors-bar__label">WHO WE WORK WITH</span>
-              <ul class="sectors-bar__list">
-                <li>Individuals</li>
-                <li>Contractors</li>
-                <li>Architects &amp; Engineers</li>
-                <li>Property Developers</li>
-                <li>Manufacturers</li>
-                <li>Businesses</li>
-                <li>Institutions</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="about__frame" data-reveal data-delay="100">
-            <div class="about__media">
-              <img src="images/about-team.webp" alt="Two Met-Al Master fabricators measuring a mild steel gate frame with a square and steel tape measure in the Nairobi workshop" width="1280" height="720" loading="lazy" decoding="async">
-            </div>
-            <div class="about__caption">
-              <span>FACTORY STREET · INDUSTRIAL AREA · NAIROBI</span>
-              <span>IN-HOUSE FABRICATION CREW</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Famaash-inspired 2x2 Architectural Value Grid with Signature Blade Accent -->
-        <div class="values-bento">
-          <article class="bento-card bento-card--blade" data-reveal data-delay="0">
-            <h3 class="bento-card__title">Consistency on every job</h3>
-            <p class="bento-card__body">The tenth gate or shutter matches the first. Same shop process, same weld inspection, and same finish standard every time.</p>
-          </article>
-          <article class="bento-card" data-reveal data-delay="80">
-            <h3 class="bento-card__title">Checked before dispatch</h3>
-            <p class="bento-card__body">Material gauge, square alignment, smooth welds, and powder-coat or galvanised finish are verified before anything leaves the workshop.</p>
-          </article>
-          <article class="bento-card" data-reveal data-delay="160">
-            <h3 class="bento-card__title">Made to your exact opening</h3>
-            <p class="bento-card__body">We measure on site and fabricate directly to your specifications so every shutter, gate, and duct run fits cleanly from day one.</p>
-          </article>
-          <article class="bento-card" data-reveal data-delay="240">
-            <h3 class="bento-card__title">Ongoing after-sales care</h3>
-            <p class="bento-card__body">Our work does not end at handover. Call us anytime for shutter servicing, motor maintenance, or industrial machinery repairs.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 · How We Work — 5 CAD Blueprint Cards (Signature Brand Motif) -->
-    <section id="process" class="section surface-b" data-spy="process">
+    <!-- 06 · Our Process (CAD Blueprint Cards) -->
+    <section id="process" class="section surface-b">
       <div class="container section__stack section__stack--md">
         <div class="section__header-split">
-          <h2 class="section__heading" data-reveal>
-            From your first enquiry to the finished installation.
+          <h2 class="section__heading" data-reveal data-delay="80">
+            From your first enquiry <span class="text-accent">to the finished job.</span>
           </h2>
-          <p class="section__intro section__intro--b" data-reveal data-delay="80">
-            Five direct steps with clear measurements, honest timelines, and full workshop accountability.
+          <p class="section__intro section__intro--b" data-reveal data-delay="160">
+            We keep things straightforward. Here’s what you can expect when working with us.
           </p>
         </div>
 
@@ -624,13 +577,13 @@
               </div>
             </div>
             <div class="process-step__copy">
-              <h3 class="process-step__title">Get in touch</h3>
-              <p class="process-step__body">Share your drawing, rough dimensions, or project brief via call, WhatsApp, or our enquiry form.</p>
+              <h3 class="process-step__title">GET IN TOUCH</h3>
+              <p class="process-step__body">Tell us what you need through a call, WhatsApp or our enquiry form. We’ll discuss your requirements and how we can help.</p>
             </div>
           </article>
 
           <!-- Step 02 -->
-          <article class="process-step" style="--stair:24px" data-reveal data-delay="90">
+          <article class="process-step" style="--stair:28px" data-reveal data-delay="110">
             <div class="blueprint-card">
               <div class="blueprint-card__frame" aria-hidden="true"></div>
               <svg class="blueprint-card__svg" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -660,13 +613,13 @@
               </div>
             </div>
             <div class="process-step__copy">
-              <h3 class="process-step__title">Site visit &amp; measurements</h3>
-              <p class="process-step__body">We inspect your premises, confirm exact millimetre tolerances, and agree on gauge and finish.</p>
+              <h3 class="process-step__title">SITE VISIT &amp; MEASUREMENTS</h3>
+              <p class="process-step__body">Where necessary, we visit your premises, take measurements and discuss the specifications of your project.</p>
             </div>
           </article>
 
           <!-- Step 03 -->
-          <article class="process-step" style="--stair:48px" data-reveal data-delay="180">
+          <article class="process-step" style="--stair:56px" data-reveal data-delay="220">
             <div class="blueprint-card">
               <div class="blueprint-card__frame" aria-hidden="true"></div>
               <svg class="blueprint-card__svg" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -706,13 +659,13 @@
               </div>
             </div>
             <div class="process-step__copy">
-              <h3 class="process-step__title">In-house fabrication</h3>
-              <p class="process-step__body">Cut, bent, welded, and finished on Factory Street with full inspection before dispatch.</p>
+              <h3 class="process-step__title">FABRICATION</h3>
+              <p class="process-step__body">Our team works on your project at our workshop in Nairobi, with attention to quality and detail.</p>
             </div>
           </article>
 
           <!-- Step 04 -->
-          <article class="process-step" style="--stair:72px" data-reveal data-delay="270">
+          <article class="process-step" style="--stair:84px" data-reveal data-delay="330">
             <div class="blueprint-card">
               <div class="blueprint-card__frame" aria-hidden="true"></div>
               <svg class="blueprint-card__svg" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -742,13 +695,13 @@
               </div>
             </div>
             <div class="process-step__copy">
-              <h3 class="process-step__title">Delivery &amp; fitting</h3>
-              <p class="process-step__body">Our installation team delivers, fits, tests motor or manual operation, and hands over clean.</p>
+              <h3 class="process-step__title">INSTALLATION</h3>
+              <p class="process-step__body">Once the work is ready, we arrange delivery and installation at your premises.</p>
             </div>
           </article>
 
           <!-- Step 05 -->
-          <article class="process-step" style="--stair:96px" data-reveal data-delay="360">
+          <article class="process-step" style="--stair:112px" data-reveal data-delay="440">
             <div class="blueprint-card">
               <div class="blueprint-card__frame" aria-hidden="true"></div>
               <svg class="blueprint-card__svg" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -769,120 +722,99 @@
               </div>
             </div>
             <div class="process-step__copy">
-              <h3 class="process-step__title">After-sales support</h3>
-              <p class="process-step__body">Scheduled servicing, motor repairs, and spare parts whenever your installation needs care.</p>
+              <h3 class="process-step__title">AFTER SALES SUPPORT</h3>
+              <p class="process-step__body">Our support doesn’t end after installation. Contact us for repairs, servicing and maintenance whenever needed.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 06 · Recent Projects Showcase (Proper Gutters + Authentic Metalwork Photography) -->
-    <section id="projects" class="section surface-a projects-section" data-spy="projects">
+    <!-- 07 · Recent Projects -->
+    <section id="projects" class="section surface-a projects-section">
       <img id="projects-gear" class="gear-bg gear-bg--projects" src="logo/metal-master-mark.svg" alt="" loading="lazy" aria-hidden="true">
 
       <div class="container section__stack projects-section__inner">
         <div class="projects__header">
           <div class="projects__header-copy">
-            <h2 class="section__heading" data-reveal>
-              Built for the industries that keep Kenya running.
+            <h2 class="section__heading projects__heading" data-reveal data-delay="80">
+              <span>Built for the Industries</span>
+              <span class="text-accent">That Keep Kenya Running</span>
             </h2>
-            <p class="section__intro" data-reveal data-delay="80">
-              Commercial shopfronts, residential compounds, industrial kitchens, and structural warehouse floors across Nairobi and beyond.
+            <p class="section__intro" data-reveal data-delay="140">
+              Quality metal fabrication and engineering for projects of every size across Kenya.
             </p>
           </div>
-          <a href="#contact" class="inline-cta" data-reveal data-delay="120">Have a similar project? Get in touch →</a>
+          <a href="#contact" class="inline-cta" data-reveal data-delay="160">Have a similar project? Get in touch →</a>
         </div>
 
         <div class="projects-grid">
           <article class="project-card" data-reveal data-delay="0">
             <div class="project-card__media">
-              <img src="images/proj-0.webp" alt="Motorised charcoal powder-coated rolling shutter installed on a commercial facade" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="images/proj-0.webp" alt="Automated rolling shutters for secure shopfronts and warehouses" loading="lazy" decoding="async">
             </div>
             <div class="project-card__copy">
-              <div class="project-card__meta-row">
-                <span class="project-card__meta">COMMERCIAL</span>
-                <span class="project-card__spec">MOTORISED · POWDER-COATED</span>
-              </div>
-              <h3 class="project-card__title">Heavy-duty automated rolling shutters for shopfronts and warehouse bays.</h3>
+              <span class="project-card__meta">COMMERCIAL</span>
+              <h3 class="project-card__title">Automated rolling shutters for secure shopfronts and warehouses.</h3>
             </div>
           </article>
 
           <article class="project-card" data-reveal data-delay="80">
             <div class="project-card__media">
-              <img src="images/proj-1.webp" alt="Custom matte black residential sliding gate and pedestrian door with CNC laser-cut panels" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="images/proj-1.webp" alt="Custom gates, doors and grills built to fit your home" loading="lazy" decoding="async">
             </div>
             <div class="project-card__copy">
-              <div class="project-card__meta-row">
-                <span class="project-card__meta">RESIDENTIAL</span>
-                <span class="project-card__spec">CNC INFILL · MILD STEEL</span>
-              </div>
-              <h3 class="project-card__title">Custom sliding gates and matching security doors cut on our Bodor CNC laser.</h3>
+              <span class="project-card__meta">RESIDENTIAL</span>
+              <h3 class="project-card__title">Custom gates, doors and grills built to fit your home.</h3>
             </div>
           </article>
 
-          <article class="project-card" data-reveal data-delay="160">
+          <article class="project-card" data-reveal data-delay="0">
             <div class="project-card__media">
-              <img src="images/proj-2.webp" alt="Galvanised steel spiral ducting and centrifugal extraction blower mounted under a commercial ceiling" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="images/proj-2.webp" alt="Spiral ducting and extraction for kitchens and factories" loading="lazy" decoding="async">
             </div>
             <div class="project-card__copy">
-              <div class="project-card__meta-row">
-                <span class="project-card__meta">INDUSTRIAL</span>
-                <span class="project-card__spec">GALVANISED · CENTRIFUGAL</span>
-              </div>
-              <h3 class="project-card__title">Spiral ducting runs and high-volume extraction systems for commercial kitchens and plants.</h3>
+              <span class="project-card__meta">INDUSTRIAL</span>
+              <h3 class="project-card__title">Spiral ducting and extraction for kitchens and factories.</h3>
             </div>
           </article>
 
-          <article class="project-card" data-reveal data-delay="240">
+          <article class="project-card" data-reveal data-delay="80">
             <div class="project-card__media">
-              <img src="images/proj-3.webp" alt="Structural dark steel mezzanine floor and welded staircase inside a modern warehouse" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="images/proj-3.webp" alt="Mezzanines and steel frames that add usable space" loading="lazy" decoding="async">
             </div>
             <div class="project-card__copy">
-              <div class="project-card__meta-row">
-                <span class="project-card__meta">STRUCTURAL STEEL</span>
-                <span class="project-card__spec">I-BEAM · IN-HOUSE WELDED</span>
-              </div>
-              <h3 class="project-card__title">Structural steel mezzanines and welded staircases that double usable floor area.</h3>
+              <span class="project-card__meta">STRUCTURAL STEEL</span>
+              <h3 class="project-card__title">Mezzanines and steel frames that add usable space.</h3>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 07 · Split 50/50 Closing Proof Band (x3D-Print + Cutpart — Replaces Generic Waves) -->
-    <section class="split-cta" aria-label="Start your project">
-      <div class="split-cta__panel">
-        <div class="split-cta__content" data-reveal>
-          <span class="split-cta__tag">FACTORY STREET · NAIROBI</span>
-          <h2 class="split-cta__heading">Ready to measure and build your next job?</h2>
-          <p class="split-cta__body">Send us your sketch, CAD file, or opening measurements. We quote clearly and fabricate in-house.</p>
-          <div class="split-cta__actions">
-            <a href="#contact" class="btn btn--dark btn--arrow">
-              <span>Request a site visit</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="tel:+254735745703" class="split-cta__phone">+254 735 745 703</a>
-          </div>
-        </div>
+    <!-- 08 · Trust Banner -->
+    <section class="trust-banner" aria-label="Brand statement">
+      <div class="trust-banner__media">
+        <img src="images/about-team.webp" alt="Met-Al Master Engineering team on site" loading="lazy" decoding="async">
       </div>
-      <div class="split-cta__media">
-        <img src="images/hero-workshop.webp" alt="Met-Al Master welder fabricating steel with bright welding sparks in the workshop" width="1200" height="800" loading="lazy" decoding="async">
+      <div class="trust-banner__scrim" aria-hidden="true"></div>
+      <div class="trust-banner__panel" data-reveal>
+        <h2 class="trust-banner__heading">Your Reliable Partner for Metal Fabrication and Engineering in Kenya</h2>
       </div>
     </section>
 
-    <!-- 08 · Contact & Quote Request -->
-    <section id="contact" class="section surface-b" data-spy="contact">
+    <!-- 09 · Contact -->
+    <section id="contact" class="section surface-b">
       <div class="container contact-grid">
         <div class="contact-info">
-          <h2 class="section__heading" data-reveal>
-            Tell us what you need. We will plan the next step.
+          <h2 class="section__heading" data-reveal data-delay="80">
+            What do you need? <span class="text-accent">We’re here to help.</span>
           </h2>
-          <p class="contact-info__lead" data-reveal data-delay="80">
-            Call the workshop directly, visit us on Factory Street, or send your dimensions below for a prompt quotation.
+          <p class="contact-info__lead" data-reveal data-delay="160">
+            Tell us what you need and our team will help you plan the next steps.
           </p>
 
-          <div class="contact-details" data-reveal data-delay="140">
+          <div class="contact-details" data-reveal data-delay="240">
             <div class="contact-detail">
               <span class="contact-detail__label">CALL US</span>
               <a href="tel:+254735745703" class="contact-detail__primary">+254 735 745 703</a>
@@ -898,39 +830,33 @@
             </div>
 
             <div class="contact-detail">
-              <span class="contact-detail__label">VISIT THE WORKSHOP</span>
+              <span class="contact-detail__label">VISIT US</span>
               <address class="contact-detail__address">Factory Street, Industrial Area<br>Nairobi, Kenya</address>
             </div>
           </div>
         </div>
 
-        <div class="enquiry-card surface-a" data-reveal data-delay="100">
+        <div class="enquiry-card surface-a" data-reveal data-delay="160">
           <form id="enquiry-form" class="enquiry-form" action="contact.php" method="post" novalidate>
+            <!-- Honeypot spam trap -->
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
 
             <div class="enquiry-form__row">
               <label class="field">
                 <span class="field__label">FULL NAME</span>
-                <input class="field__input" type="text" name="name" required autocomplete="name" placeholder="Your full name">
+                <input class="field__input" type="text" name="name" required autocomplete="name">
               </label>
 
               <label class="field">
                 <span class="field__label">PHONE NUMBER</span>
-                <input class="field__input" type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+254 7XX XXX XXX">
+                <input class="field__input" type="tel" name="phone" required autocomplete="tel">
               </label>
             </div>
 
-            <div class="enquiry-form__row">
-              <label class="field">
-                <span class="field__label">EMAIL ADDRESS (OPTIONAL)</span>
-                <input class="field__input" type="email" name="email" autocomplete="email" spellcheck="false" placeholder="name@company.co.ke">
-              </label>
-
-              <label class="field">
-                <span class="field__label">SITE LOCATION (OPTIONAL)</span>
-                <input class="field__input" type="text" name="location" autocomplete="address-level2" placeholder="e.g. Industrial Area, Westlands, Karen…">
-              </label>
-            </div>
+            <label class="field">
+              <span class="field__label">EMAIL ADDRESS (OPTIONAL)</span>
+              <input class="field__input" type="email" name="email" autocomplete="email">
+            </label>
 
             <div class="field">
               <span class="field__label" id="service-dd-label">SERVICE REQUIRED</span>
@@ -955,25 +881,25 @@
             </div>
 
             <label class="field">
-              <span class="field__label">PROJECT DETAILS</span>
-              <textarea class="field__input field__textarea" name="message" rows="3" placeholder="What you need, approximate sizes, material preference, or timing…"></textarea>
+              <span class="field__label">TELL US ABOUT YOUR PROJECT</span>
+              <textarea class="field__input field__textarea" name="message" rows="3" placeholder="What you need, sizes, location, timing"></textarea>
             </label>
 
             <p id="form-error" class="enquiry-form__error" role="alert" hidden></p>
 
-            <button type="submit" id="enquiry-submit" class="btn btn--primary btn--chamfer btn--arrow enquiry-form__submit">
+            <button type="submit" id="enquiry-submit" class="btn btn--primary btn--arrow enquiry-form__submit">
               <span>Send enquiry</span>
               <span aria-hidden="true">→</span>
             </button>
           </form>
 
-          <div id="enquiry-thanks" class="enquiry-thanks" hidden aria-live="polite">
+          <div id="enquiry-thanks" class="enquiry-thanks" hidden>
             <img src="logo/metal-master-mark.svg" alt="" class="enquiry-thanks__mark" width="64" height="43">
-            <h3 class="enquiry-thanks__title">Enquiry received</h3>
-            <p class="enquiry-thanks__body">Our Factory Street team will contact you shortly to confirm measurements and next steps.</p>
+            <h3 class="enquiry-thanks__title">THANK YOU FOR GETTING IN TOUCH!</h3>
+            <p class="enquiry-thanks__body">We’ve received your enquiry. Our team will contact you shortly to discuss your requirements.</p>
             <div class="enquiry-thanks__actions">
-              <button type="button" id="enquiry-reset" class="enquiry-thanks__reset">Send another enquiry</button>
-              <a id="enquiry-wa-fallback" href="https://wa.me/254735745703" target="_blank" rel="noopener noreferrer" class="enquiry-thanks__wa">Continue on WhatsApp →</a>
+              <button type="button" id="enquiry-reset" class="enquiry-thanks__reset">Send another</button>
+              <a id="enquiry-wa-fallback" href="https://wa.me/254735745703" target="_blank" rel="noopener noreferrer" class="enquiry-thanks__wa">Or send on WhatsApp →</a>
             </div>
           </div>
         </div>
@@ -981,38 +907,60 @@
     </section>
   </main>
 
-  <!-- Architectural Site Footer (Blade Edge + Map + Clean Columns) -->
+  <!-- Animated Wave Transition -->
+  <div class="footer-waves" aria-hidden="true">
+    <div class="footer-waves__layer footer-waves__layer--1">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#F8030C" d="M0 64C240 20 480 20 720 64S1200 108 1440 64V120H0Z"></path></svg>
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#F8030C" d="M0 64C240 20 480 20 720 64S1200 108 1440 64V120H0Z"></path></svg>
+    </div>
+    <div class="footer-waves__layer footer-waves__layer--2">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 64C240 20 480 20 720 64S1200 108 1440 64V120H0Z"></path></svg>
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 64C240 20 480 20 720 64S1200 108 1440 64V120H0Z"></path></svg>
+    </div>
+    <div class="footer-waves__layer footer-waves__layer--3">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 64C240 20 480 20 720 64S1200 108 1440 64V120H0Z"></path></svg>
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 64C240 20 480 20 720 64S1200 108 1440 64V120H0Z"></path></svg>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
   <footer class="site-footer">
-    <div class="site-footer__blade" aria-hidden="true"></div>
     <img class="site-footer__gear" src="logo/metal-master-mark.svg" alt="" loading="lazy" aria-hidden="true">
 
     <div class="container site-footer__inner">
+      <div class="site-footer__cta">
+        <p class="site-footer__headline">Got a job in mind? <span class="text-accent">Let’s talk.</span></p>
+        <a href="#contact" class="btn btn--primary btn--arrow">
+          <span>Request a quote</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
       <div class="site-footer__main">
         <div class="site-footer__left">
           <div class="site-footer__logo-wrap">
-            <img class="site-footer__logo brand-logo__img--dark" src="logo/metal-master-logo.svg" alt="Met-Al Master Engineering Ltd." width="260" height="149" loading="lazy">
-            <img class="site-footer__logo brand-logo__img--light" src="logo/metal-master-logo-light-bg.svg" alt="Met-Al Master Engineering Ltd." width="260" height="149" loading="lazy">
+            <img class="site-footer__logo brand-logo__img--dark" src="logo/metal-master-logo.svg" alt="Met-Al Master Engineering Ltd." loading="lazy">
+            <img class="site-footer__logo brand-logo__img--light" src="logo/metal-master-logo-light-bg.svg" alt="Met-Al Master Engineering Ltd." loading="lazy">
           </div>
 
           <div class="site-footer__cols">
             <div class="footer-col">
               <span class="footer-col__label">EXPLORE</span>
-              <a href="#services">Services</a>
-              <a href="#capacity">Workshop</a>
               <a href="#about">About Us</a>
+              <a href="#services">Our Services</a>
+              <a href="#projects">Our Projects</a>
               <a href="#process">How We Work</a>
-              <a href="#projects">Projects</a>
-              <a href="#contact">Contact</a>
+              <a href="#contact">Contact Us</a>
             </div>
 
             <div class="footer-col">
-              <span class="footer-col__label">SERVICES</span>
+              <span class="footer-col__label">OUR SERVICES</span>
               <ul class="footer-col__list">
                 <li>General Fabrication</li>
                 <li>Rolling Shutter Doors</li>
-                <li>Steel Doors &amp; Gates</li>
+                <li>Steel Doors &amp; Metalwork</li>
                 <li>Spiral Ducting &amp; Extraction</li>
-                <li>CNC Fiber Laser Cutting</li>
+                <li>CNC Laser Cutting</li>
                 <li>Precision Machining</li>
                 <li>Machinery Repairs</li>
                 <li>Custom Structures</li>
@@ -1057,7 +1005,7 @@
             allowfullscreen></iframe>
           <div class="site-footer__map-badge">
             <span class="site-footer__map-dot" aria-hidden="true"></span>
-            <span>FACTORY STREET · NAIROBI</span>
+            <span>OUR LOCATION</span>
           </div>
         </div>
       </div>
@@ -1072,7 +1020,7 @@
     </div>
   </footer>
 
-  <!-- Custom Thin Scroll Progress Bar -->
+  <!-- Custom Thin Scrollbar Indicator -->
   <div id="mm-scrollbar" class="custom-scrollbar" aria-hidden="true">
     <div id="mm-scrollbar-thumb" class="custom-scrollbar__thumb"></div>
   </div>
