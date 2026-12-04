@@ -15,11 +15,12 @@ if (!empty($_POST['website'])) {
     exit;
 }
 
-$name    = trim((string)($_POST['name'] ?? ''));
-$phone   = trim((string)($_POST['phone'] ?? ''));
-$email   = trim((string)($_POST['email'] ?? ''));
-$service = trim((string)($_POST['service'] ?? 'General metal fabrication'));
-$message = trim((string)($_POST['message'] ?? ''));
+$name     = trim((string)($_POST['name'] ?? ''));
+$phone    = trim((string)($_POST['phone'] ?? ''));
+$email    = trim((string)($_POST['email'] ?? ''));
+$location = trim((string)($_POST['location'] ?? ''));
+$service  = trim((string)($_POST['service'] ?? 'General metal fabrication'));
+$message  = trim((string)($_POST['message'] ?? ''));
 
 if ($name === '' || mb_strlen($name) > 120) {
     http_response_code(422);
@@ -49,6 +50,7 @@ $entry = [
     'name'      => $name,
     'phone'     => $phone,
     'email'     => $email,
+    'location'  => $location,
     'service'   => $service,
     'message'   => $message,
     'ip'        => $_SERVER['REMOTE_ADDR'] ?? '',
@@ -72,6 +74,7 @@ $body = implode("\r\n", [
     'Name:       ' . $name,
     'Phone:      ' . $phone,
     'Email:      ' . ($email !== '' ? $email : 'Not provided'),
+    'Location:   ' . ($location !== '' ? $location : 'Not provided'),
     'Service:    ' . $service,
     '',
     'Project Details:',
