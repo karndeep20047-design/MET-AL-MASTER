@@ -1001,7 +1001,7 @@ a {
   position: absolute;
   left: 0;
   clip-path: polygon(0 100%, 84% 0, 88% 0, 100% 100%);
-  background: linear-gradient(90deg, rgba(191, 195, 200, 0) 0%, #A6ABB1 35%, #F2F2F0 80%, #8D9298 100%);
+  background: linear-gradient(90deg, rgba(214, 217, 221, 0) 0%, #CDD0D4 35%, #FFFFFF 80%, #B4B8BD 100%);
   animation: mm-streak var(--t) linear infinite;
   animation-delay: calc(var(--d) * -1s);
   will-change: transform;
