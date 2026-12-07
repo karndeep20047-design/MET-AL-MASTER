@@ -1039,6 +1039,10 @@ a {
    ========================================================================== */
 
 .ticker {
+  position: relative;
+  /* Overlap the hero by 1px so the red blade and the ticker band meet
+     without an anti-aliased hairline at fractional zoom levels. */
+  margin-top: -1px;
   background: var(--red);
   overflow: hidden;
   padding: 18px 0;
