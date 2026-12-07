@@ -985,6 +985,7 @@ a {
 
 .hero-streaks__layer {
   position: absolute;
+  opacity: 0.7;
   left: -300px;
   top: -216px;
   width: 1000px;
