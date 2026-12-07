@@ -1772,6 +1772,128 @@ a {
 }
 
 /* ==========================================================================
+   07b · Workshop Craft & Professionalism Video Reel
+   ========================================================================== */
+
+.craft {
+  padding: clamp(56px, 6.5vw, 88px) clamp(20px, 4vw, 56px);
+}
+
+.craft__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.craft__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 600px;
+}
+
+.craft__lead {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: var(--b-2);
+  text-wrap: pretty;
+}
+
+.craft__standards {
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--b-line);
+}
+
+.craft__item {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--b-line);
+  align-items: baseline;
+}
+
+.craft__term {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--b-fg);
+}
+
+.craft__desc {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--b-2);
+}
+
+.craft__media {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  aspect-ratio: 4 / 5;
+  justify-self: end;
+  background: #0B0B0C;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+}
+
+.craft__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.craft__control {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(11, 11, 12, 0.72);
+  color: #FFFFFF;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease-out;
+}
+
+.craft__control:active {
+  transform: scale(0.95);
+}
+
+.craft__icon--play {
+  display: none;
+}
+
+.craft__control.is-paused .craft__icon--pause {
+  display: none;
+}
+
+.craft__control.is-paused .craft__icon--play {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .craft__control:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+}
+
+/* ==========================================================================
    08 · Trust Banner
    ========================================================================== */
 
@@ -2706,6 +2828,20 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .craft__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .craft__copy {
+    max-width: none;
+  }
+
+  .craft__media {
+    max-width: 440px;
+    justify-self: start;
+  }
+
   .project-card__media {
     aspect-ratio: 4 / 3;
   }
@@ -2752,6 +2888,15 @@ a {
 }
 
 @media (max-width: 599px) {
+  .craft__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .craft__media {
+    max-width: 100%;
+  }
+
   .quote-modal__head {
     padding: 24px 20px 18px;
   }

@@ -803,6 +803,55 @@
   }
 
   /* ------------------------------------------------------------------------
+     10. Workshop Reel Video Playback & Accessible Pause Control
+     ------------------------------------------------------------------------ */
+  function initWorkshopReel() {
+    var video = document.getElementById('workshop-reel');
+    var toggle = document.getElementById('workshop-reel-toggle');
+    if (!video || !toggle) return;
+
+    var userPaused = prefersReducedMotion;
+    var inView = true;
+
+    function syncUI(paused) {
+      toggle.classList.toggle('is-paused', paused);
+      toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggle.setAttribute('aria-label', paused ? 'Play workshop video' : 'Pause workshop video');
+    }
+
+    function applyPlayback() {
+      if (userPaused || !inView) {
+        video.pause();
+        syncUI(true);
+      } else {
+        var p = video.play();
+        syncUI(false);
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () { syncUI(true); });
+        }
+      }
+    }
+
+    if (prefersReducedMotion) {
+      video.pause();
+      syncUI(true);
+    }
+
+    toggle.addEventListener('click', function () {
+      userPaused = !video.paused;
+      applyPlayback();
+    });
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      var vio = new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        applyPlayback();
+      }, { threshold: 0.2 });
+      vio.observe(video);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   initPreloader();
@@ -812,4 +861,5 @@
   initHeroStreaks();
   initServicesCarousel();
   initQuoteModal();
+  initWorkshopReel();
 })();
