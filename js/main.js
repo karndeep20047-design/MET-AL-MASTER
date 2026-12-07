@@ -519,6 +519,19 @@
   }
 
   /* ------------------------------------------------------------------------
+     7b. Hero Blade Streaks — pause while the hero is off-screen
+     ------------------------------------------------------------------------ */
+  function initHeroStreaks() {
+    var streaks = document.getElementById('hero-streaks');
+    if (!streaks || prefersReducedMotion || typeof IntersectionObserver === 'undefined') return;
+
+    var sio = new IntersectionObserver(function (entries) {
+      streaks.classList.toggle('is-paused', !entries[0].isIntersecting);
+    });
+    sio.observe(streaks);
+  }
+
+  /* ------------------------------------------------------------------------
      8. Services Carousel (8 Slides, Auto-Fill Segments, Swipe & Keyboard)
      ------------------------------------------------------------------------ */
   function initServicesCarousel() {
@@ -796,6 +809,7 @@
   initMarquee();
   initReveals();
   initGearRotation();
+  initHeroStreaks();
   initServicesCarousel();
   initQuoteModal();
 })();
