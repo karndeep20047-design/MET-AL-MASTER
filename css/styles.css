@@ -2708,7 +2708,7 @@ a {
   right: 52px;
 }
 
-.wa-float__head .wa-float__icon-wrap {
+.wa-float__slide .wa-float__icon-wrap {
   position: absolute;
   top: 7px;
   left: 7px;
@@ -2786,8 +2786,10 @@ a {
   80.5%, 100% { transform: rotate(0); }
 }
 
-.wa-float__mid { animation: wa-mid 8s infinite; will-change: transform; }
-.wa-float__slide { animation: wa-slide 8s infinite; will-change: transform; }
+/* No will-change here: inside the drop-shadow filter, separate GPU layers
+   can be drawn out of step on mobile browsers. */
+.wa-float__mid { animation: wa-mid 8s infinite; }
+.wa-float__slide { animation: wa-slide 8s infinite; }
 .wa-float__icon-wrap { animation: wa-wiggle 8s ease-in-out infinite; }
 .wa-float__ch {
   animation: wa-letter 8s infinite;
