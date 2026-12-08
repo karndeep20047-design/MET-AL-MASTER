@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://met-al-master.vercel.app/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/hero-workshop.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/about-team.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/svc-0.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/svc-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/svc-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/svc-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/svc-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/svc-5.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/svc-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/svc-7.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/proj-0.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/proj-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/proj-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://met-al-master.vercel.app/images/proj-3.webp</image:loc></image:image>
+  </url>
+</urlset>

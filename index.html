@@ -1,19 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-KE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Met-Al Master Engineering Ltd. | Metal Fabrication &amp; Engineering in Nairobi, Kenya</title>
-  <meta name="description" content="Over 30 years of precision metal fabrication and engineering in Nairobi, Kenya. Rolling shutter doors, CNC laser cutting, spiral ducting, steel doors, machining, and custom steel structures.">
+  <title>Metal Fabrication &amp; Rolling Shutters in Nairobi | Met-Al Master</title>
+  <meta name="description" content="Metal fabrication workshop in Industrial Area, Nairobi. Rolling shutter doors, steel doors and gates, CNC laser cutting, spiral ducting, extraction systems and machinery repairs.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#0B0B0C">
+  <!-- When the site moves to a custom domain, update this URL here, in the
+       og:url / og:image tags, the structured data, robots.txt and sitemap.xml. -->
+  <link rel="canonical" href="https://met-al-master.vercel.app/">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Met-Al Master Engineering Ltd. — Precision Engineering &amp; Fabrication">
-  <meta property="og:description" content="Masters of Consistency and Quality for over 30 years. Made-to-measure rolling shutters, CNC laser cutting, spiral ducting, steel doors, and custom structures in Nairobi, Kenya.">
-  <meta property="og:image" content="images/hero-workshop.webp">
+  <meta property="og:site_name" content="Met-Al Master Engineering Ltd.">
+  <meta property="og:url" content="https://met-al-master.vercel.app/">
+  <meta property="og:title" content="Met-Al Master Engineering | Metal Fabrication in Nairobi, Kenya">
+  <meta property="og:description" content="Rolling shutter doors, steel doors and gates, CNC laser cutting, spiral ducting and custom steel structures, made in our Industrial Area workshop in Nairobi.">
+  <meta property="og:image" content="https://met-al-master.vercel.app/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Met-Al Master Engineering logo beside a welder at work in the Nairobi workshop">
   <meta property="og:locale" content="en_KE">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Met-Al Master Engineering | Metal Fabrication in Nairobi, Kenya">
+  <meta name="twitter:description" content="Rolling shutter doors, steel doors and gates, CNC laser cutting, spiral ducting and custom steel structures, made in Nairobi.">
+  <meta name="twitter:image" content="https://met-al-master.vercel.app/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Met-Al Master Engineering logo beside a welder at work in the Nairobi workshop">
 
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="192x192" href="logo/favicon-192.png">
@@ -31,52 +45,253 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Saira:ital,wght@0,500;0,600;1,900&display=swap" rel="stylesheet">
 
-  <!-- Anti-FOUC Theme & Preloader Cover Boot Script -->
-  <script>
-    (function () {
-      try {
-        var stored = localStorage.getItem('mm-theme');
-        var theme = (stored === 'dark' || stored === 'light') ? stored : 'light';
-        var isLight = theme === 'light';
-        var root = document.documentElement;
-        var curtainColor = isLight ? '#16191D' : '#FFFFFF';
-        root.setAttribute('data-theme', theme);
-        root.style.setProperty('--mm-pre', curtainColor);
-        root.style.backgroundColor = isLight ? '#FFFFFF' : '#0B0B0C';
-
-        var params = new URLSearchParams(window.location.search);
-        var showPre = params.has('preloader') || !sessionStorage.getItem('mm-pre-seen');
-        if (showPre) {
-          root.classList.add('has-preloader');
-          var cover = document.createElement('div');
-          cover.id = 'mm-precover';
-          cover.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:' + curtainColor;
-          root.appendChild(cover);
-          window.setTimeout(function () {
-            if (cover && cover.parentNode) cover.parentNode.removeChild(cover);
-          }, 4000);
-        }
-      } catch (err) {}
-    })();
-  </script>
+  <!-- Anti-FOUC theme & preloader cover: must stay render-blocking (no defer) -->
+  <script src="js/boot.js"></script>
 
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- Structured Data (LocalBusiness) -->
+  <!-- Structured Data: business, services, website and page -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Met-Al Master Engineering Ltd.",
-      "description": "Precision metal fabrication and engineering company in Nairobi, Kenya with over 30 years of experience in rolling shutter doors, CNC laser cutting, spiral ducting, steel doors, machining, and custom structures.",
-      "telephone": "+254735745703",
-      "email": "metalmaster.kundi@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Factory Street, Industrial Area",
-        "addressLocality": "Nairobi",
-        "addressCountry": "KE"
-      }
+      "@graph": [
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://met-al-master.vercel.app/#business",
+          "name": "Met-Al Master Engineering Ltd.",
+          "alternateName": [
+            "Met-Al Master",
+            "Metal Master Engineering",
+            "MET-AL MASTER Engineering Ltd"
+          ],
+          "slogan": "Masters of Consistency and Quality",
+        "sameAs": [
+          "https://www.facebook.com/p/Met-Al-Master-Engineering-LTD-100066287034196/"
+        ],
+          "description": "Metal fabrication and engineering workshop in Industrial Area, Nairobi, Kenya, with over 30 years of experience. Rolling shutter doors, steel doors and gates, CNC laser cutting, spiral ducting and extraction systems, precision machining, machinery repairs and custom steel structures.",
+          "url": "https://met-al-master.vercel.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://met-al-master.vercel.app/logo/metal-master-mark-512.png"
+          },
+          "image": [
+            "https://met-al-master.vercel.app/images/og-image.jpg",
+            "https://met-al-master.vercel.app/images/hero-workshop.webp"
+          ],
+          "telephone": "+254735745703",
+          "email": "metalmaster.kundi@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Factory Street, Industrial Area",
+            "addressLocality": "Nairobi",
+            "addressRegion": "Nairobi County",
+            "addressCountry": "KE"
+          },
+          "hasMap": "https://www.google.com/maps?q=Factory+Street,+Industrial+Area,+Nairobi,+Kenya",
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Nairobi"
+            },
+            {
+              "@type": "Country",
+              "name": "Kenya"
+            }
+          ],
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+254735745703",
+              "contactType": "sales",
+              "areaServed": "KE"
+            },
+            {
+              "@type": "ContactPoint",
+              "telephone": "+254721348046",
+              "contactType": "customer service",
+              "areaServed": "KE"
+            },
+            {
+              "@type": "ContactPoint",
+              "telephone": "+254735751835",
+              "contactType": "customer service",
+              "areaServed": "KE"
+            }
+          ],
+          "knowsAbout": [
+            "Metal fabrication",
+            "Rolling shutter doors",
+            "Automated roller shutters",
+            "Steel security doors",
+            "Steel gates and grills",
+            "CNC laser cutting",
+            "Spiral ducting",
+            "Kitchen extraction systems",
+            "Industrial ventilation",
+            "Centrifugal blowers",
+            "Precision machining",
+            "Industrial machinery repair",
+            "Steel mezzanines",
+            "Steel staircases",
+            "Welding"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Metal fabrication and engineering services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "General Metal Fabrication",
+                  "description": "Cutting, bending, welding and assembly of custom metal products and components to your specifications.",
+                  "provider": {
+                    "@id": "https://met-al-master.vercel.app/#business"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Kenya"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Rolling Shutter Doors",
+                  "description": "Manufacture, supply, installation, repair and maintenance of manual and automated rolling shutters for shops, warehouses, godowns and commercial premises.",
+                  "provider": {
+                    "@id": "https://met-al-master.vercel.app/#business"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Kenya"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Steel Doors, Gates and Custom Metalwork",
+                  "description": "Security doors, gates, grills and other custom metal products made to suit your space and design.",
+                  "provider": {
+                    "@id": "https://met-al-master.vercel.app/#business"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Kenya"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Spiral Ducting and Extraction Systems",
+                  "description": "Manufacture and installation of spiral ducting, centrifugal blowers and extraction systems for commercial kitchens, factories and industrial facilities.",
+                  "provider": {
+                    "@id": "https://met-al-master.vercel.app/#business"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Kenya"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "CNC Laser Cutting",
+                  "description": "Precision laser cutting of metal components, panels and custom designs from your drawings.",
+                  "provider": {
+                    "@id": "https://met-al-master.vercel.app/#business"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Kenya"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Precision Machining and Engineering",
+                  "description": "Machining and precision engineering of components and parts for different applications.",
+                  "provider": {
+                    "@id": "https://met-al-master.vercel.app/#business"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Kenya"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Industrial Machinery Repairs and Maintenance",
+                  "description": "Repair, servicing and maintenance of industrial machinery.",
+                  "provider": {
+                    "@id": "https://met-al-master.vercel.app/#business"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Kenya"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Custom Steel Structures",
+                  "description": "Staircases, platforms, mezzanines, frames and other customised steel structures.",
+                  "provider": {
+                    "@id": "https://met-al-master.vercel.app/#business"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Kenya"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://met-al-master.vercel.app/#website",
+          "url": "https://met-al-master.vercel.app/",
+          "name": "Met-Al Master Engineering",
+          "inLanguage": "en-KE",
+          "publisher": {
+            "@id": "https://met-al-master.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://met-al-master.vercel.app/#webpage",
+          "url": "https://met-al-master.vercel.app/",
+          "name": "Metal Fabrication & Rolling Shutters in Nairobi | Met-Al Master",
+          "isPartOf": {
+            "@id": "https://met-al-master.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://met-al-master.vercel.app/#business"
+          },
+          "inLanguage": "en-KE",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://met-al-master.vercel.app/images/og-image.jpg",
+            "width": 1200,
+            "height": 630
+          }
+        }
+      ]
     }
   </script>
 </head>
@@ -254,7 +469,7 @@
           </h1>
 
           <p class="hero__lead" data-reveal data-delay="420">
-            From rolling shutters and CNC laser cutting to industrial ducting and custom fabrication, we handle projects of different sizes and requirements.
+            From rolling shutters and CNC laser cutting to industrial ducting and custom fabrication, our Industrial Area workshop in Nairobi handles projects of every size.
           </p>
 
           <div class="hero__actions" data-reveal data-delay="500">
@@ -792,7 +1007,7 @@
               </div>
             </div>
             <div class="process-step__copy">
-              <h3 class="process-step__title">AFTER SALES SUPPORT</h3>
+              <h3 class="process-step__title">SUPPORT</h3>
               <p class="process-step__body">Our support continues after installation. We also carry out maintenance, repairs and servicing to keep your shutters, doors and systems working properly.</p>
             </div>
           </article>
@@ -1022,17 +1237,9 @@
             <div class="footer-col">
               <span class="footer-col__label">FOLLOW US</span>
               <div class="social-links">
-                <a href="#contact" class="social-link social-link--linkedin" aria-label="LinkedIn">
-                  <span class="social-link__bg" aria-hidden="true"></span>
-                  <svg viewBox="2.48 3.5 19.36 17.5" width="14" height="12.66" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h3.96V21H3zM9.5 9.75h3.8v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.64 4.74 6.07V21h-3.96v-5.04c0-1.2-.02-2.75-1.68-2.75-1.68 0-1.94 1.31-1.94 2.66V21H9.5z"></path></svg>
-                </a>
-                <a href="#contact" class="social-link social-link--facebook" aria-label="Facebook">
+                <a href="https://www.facebook.com/p/Met-Al-Master-Engineering-LTD-100066287034196/" class="social-link social-link--facebook" target="_blank" rel="noopener noreferrer" aria-label="Met-Al Master Engineering on Facebook (opens in a new tab)">
                   <span class="social-link__bg" aria-hidden="true"></span>
                   <svg viewBox="7.92 4.5 8.6 16.5" width="8.6" height="16.5" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.56V4.63A20.9 20.9 0 0 0 14.25 4.5c-2.25 0-3.79 1.37-3.79 3.9v2.16H7.92v2.94h2.54V21z"></path></svg>
-                </a>
-                <a href="#contact" class="social-link social-link--instagram" aria-label="Instagram">
-                  <span class="social-link__bg" aria-hidden="true"></span>
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"></path></svg>
                 </a>
               </div>
             </div>

@@ -1,0 +1,15 @@
+# Keep the deployed site to the public page and its assets only.
+# Design canvases, their runtime, agent notes and the unused PHP endpoint
+# must not be reachable on the live domain.
+*.dc.html
+support.js
+deck-stage.js
+image-slot.js
+contact.php
+storage/
+*.trf
+AGENTS.md
+CLAUDE.md
+.claude/
+.agents/
+*.md
