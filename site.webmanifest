@@ -1,0 +1,12 @@
+{
+  "name": "Met-Al Master Engineering Ltd.",
+  "short_name": "Met-Al Master",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B0B0C",
+  "icons": [
+    { "src": "/logo/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/logo/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
