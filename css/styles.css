@@ -2487,8 +2487,23 @@ a {
   transition: opacity 0.25s ease;
 }
 
+.social-link--linkedin .social-link__bg {
+  background: #0A66C2;
+}
+
 .social-link--facebook .social-link__bg {
   background: #1877F2;
+}
+
+.social-link--instagram .social-link__bg {
+  background: radial-gradient(
+    circle at 30% 107%,
+    #FDF497 0%,
+    #FDF497 5%,
+    #FD5949 45%,
+    #D6249F 60%,
+    #285AEB 90%
+  );
 }
 
 @media (hover: hover) and (pointer: fine) {
