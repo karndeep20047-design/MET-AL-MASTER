@@ -2811,18 +2811,6 @@ a {
   animation-delay: calc(var(--i) * 25ms);
 }
 
-/* Hold still while the visitor is pointing at it or tabbing to it. */
-.wa-float:hover .wa-float__mid,
-.wa-float:hover .wa-float__slide,
-.wa-float:hover .wa-float__icon-wrap,
-.wa-float:hover .wa-float__ch,
-.wa-float:focus-visible .wa-float__mid,
-.wa-float:focus-visible .wa-float__slide,
-.wa-float:focus-visible .wa-float__icon-wrap,
-.wa-float:focus-visible .wa-float__ch {
-  animation-play-state: paused;
-}
-
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
