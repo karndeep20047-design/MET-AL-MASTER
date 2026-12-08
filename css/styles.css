@@ -2751,40 +2751,46 @@ a {
   width: 0.28em;
 }
 
-/* Attention loop, 6s: the letters slip away to the right, the icon and
-   pill slide across to the right edge, the icon gives a small wiggle,
-   then the pill springs back open and the letters pop out again. */
+/* Attention loop, 8s: the letters slip away to the right, the icon and
+   pill slide across to the right edge, the icon wiggles and rests there
+   for 2s, then the pill springs back open and the letters pop out again.
+   Timeline: open 0–3.7s, letters out to 4.2s, collapse to 4.6s,
+   minimised 4.6–6.6s, expand to 7.0s, letters back by 7.4s. */
 @keyframes wa-mid {
-  0%, 71% { transform: scaleX(1); animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1); }
-  77%, 86% { transform: scaleX(0); animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1); }
-  93%, 100% { transform: scaleX(1); }
+  0%, 53% { transform: scaleX(1); animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1); }
+  57.5%, 82.5% { transform: scaleX(0); animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1); }
+  88%, 100% { transform: scaleX(1); }
 }
 
 @keyframes wa-slide {
-  0%, 71% { transform: translateX(0); animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1); }
-  77%, 86% { transform: translateX(100%); animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1); }
-  93%, 100% { transform: translateX(0); }
+  0%, 53% { transform: translateX(0); animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1); }
+  57.5%, 82.5% { transform: translateX(100%); animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1); }
+  88%, 100% { transform: translateX(0); }
 }
 
 @keyframes wa-letter {
-  0%, 62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
-  66%, 88% { opacity: 0; transform: translateX(12px) scale(0.5); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
-  93%, 100% { opacity: 1; transform: none; }
+  0%, 46.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+  49.5%, 84.5% { opacity: 0; transform: translateX(12px) scale(0.5); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  88.5%, 100% { opacity: 1; transform: none; }
 }
 
+/* One wiggle as it lands, a smaller one just before it reopens. */
 @keyframes wa-wiggle {
-  0%, 77% { transform: rotate(0); }
-  79% { transform: rotate(-14deg); }
-  81% { transform: rotate(11deg); }
-  83% { transform: rotate(-6deg); }
-  85%, 100% { transform: rotate(0); }
+  0%, 57.5% { transform: rotate(0); }
+  59% { transform: rotate(-14deg); }
+  60.5% { transform: rotate(11deg); }
+  62% { transform: rotate(-6deg); }
+  63.5%, 76% { transform: rotate(0); }
+  77.5% { transform: rotate(-8deg); }
+  79% { transform: rotate(6deg); }
+  80.5%, 100% { transform: rotate(0); }
 }
 
-.wa-float__mid { animation: wa-mid 6s infinite; will-change: transform; }
-.wa-float__slide { animation: wa-slide 6s infinite; will-change: transform; }
-.wa-float__icon-wrap { animation: wa-wiggle 6s ease-in-out infinite; }
+.wa-float__mid { animation: wa-mid 8s infinite; will-change: transform; }
+.wa-float__slide { animation: wa-slide 8s infinite; will-change: transform; }
+.wa-float__icon-wrap { animation: wa-wiggle 8s ease-in-out infinite; }
 .wa-float__ch {
-  animation: wa-letter 6s infinite;
+  animation: wa-letter 8s infinite;
   animation-delay: calc(var(--i) * 25ms);
 }
 
