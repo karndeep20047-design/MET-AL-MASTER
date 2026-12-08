@@ -79,7 +79,14 @@
     var freezeT = params.has('t') ? parseFloat(params.get('t')) : null;
     var logoLink = document.getElementById('header-logo-link');
     var navEl = document.getElementById('header-nav');
-    var heroInner = document.getElementById('hero-inner');
+    // Below 1024px the hero photo is an absolutely positioned, full-bleed
+    // background inside #hero-inner. A transform on #hero-inner would make it
+    // the photo's containing block, shrinking the photo to the text box until
+    // the entrance ends and then snapping it full-screen. So on those widths
+    // animate only the copy, which the photo is not inside.
+    var heroInner = window.matchMedia('(max-width: 1023px)').matches
+      ? document.querySelector('#hero-inner .hero__copy')
+      : document.getElementById('hero-inner');
     var strips = Array.prototype.slice.call(preEl.querySelectorAll('.preloader__strip'));
     var plogo = preEl.querySelector('[data-plogo]');
     var pin = preEl.querySelector('[data-pin]');
