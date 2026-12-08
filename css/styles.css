@@ -2633,6 +2633,7 @@ a {
 }
 
 .wa-float {
+  --wa-green: #25D366;
   position: fixed;
   right: clamp(14px, 2vw, 28px);
   bottom: clamp(14px, 2vw, 28px);
@@ -2640,21 +2641,17 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #25D366;
   color: #FFFFFF;
   padding: 0 20px 0 8px;
   height: 52px;
   border-radius: 26px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.02em;
   transition:
     transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1),
-    opacity 0.35s ease,
-    box-shadow 0.25s ease,
-    background-color 0.2s ease;
+    opacity 0.35s ease;
 }
 
 .wa-float.is-hidden {
@@ -2663,12 +2660,62 @@ a {
   pointer-events: none;
 }
 
+.wa-float:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .wa-float:hover {
-    background: #1EBE5A;
+    --wa-green: #1EBE5A;
     color: #FFFFFF;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
   }
+}
+
+/* Green pill built from three pieces so it can collapse to the icon and
+   grow back using transforms only: a fixed left cap, a middle body that
+   scales from the left, and a right cap that slides over onto the left. */
+.wa-float__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.26));
+}
+
+.wa-float__cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--wa-green);
+  transition: background-color 0.2s ease;
+}
+
+.wa-float__mid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26px;
+  right: 26px;
+  background: var(--wa-green);
+  transform-origin: left center;
+  transition: background-color 0.2s ease;
+}
+
+.wa-float__tail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52px;
+  right: 0;
+}
+
+.wa-float__tail .wa-float__cap {
+  left: auto;
+  right: 0;
 }
 
 .wa-float__icon-wrap {
@@ -2691,8 +2738,70 @@ a {
   height: 10px;
   border-radius: 50%;
   background: var(--red);
-  box-shadow: 0 0 0 2px #25D366;
+  box-shadow: 0 0 0 2px var(--wa-green);
   animation: mm-pulse 2s ease-in-out infinite;
+}
+
+.wa-float__text {
+  display: flex;
+  white-space: pre;
+}
+
+.wa-float__ch {
+  display: inline-block;
+}
+
+.wa-float__ch--sp {
+  width: 0.28em;
+}
+
+/* Attention loop, 6s: the letters slip into the icon, the pill tucks in
+   behind them, the icon gives a small wiggle, then the pill springs back
+   open and the letters pop out again. */
+@keyframes wa-mid {
+  0%, 71% { transform: scaleX(1); animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1); }
+  77%, 86% { transform: scaleX(0); animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1); }
+  93%, 100% { transform: scaleX(1); }
+}
+
+@keyframes wa-tail {
+  0%, 71% { transform: translateX(0); animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1); }
+  77%, 86% { transform: translateX(-100%); animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1); }
+  93%, 100% { transform: translateX(0); }
+}
+
+@keyframes wa-letter {
+  0%, 62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+  66%, 88% { opacity: 0; transform: translateX(-12px) scale(0.5); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  93%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes wa-wiggle {
+  0%, 77% { transform: rotate(0); }
+  79% { transform: rotate(-14deg); }
+  81% { transform: rotate(11deg); }
+  83% { transform: rotate(-6deg); }
+  85%, 100% { transform: rotate(0); }
+}
+
+.wa-float__mid { animation: wa-mid 6s infinite; will-change: transform; }
+.wa-float__tail { animation: wa-tail 6s infinite; will-change: transform; }
+.wa-float__icon-wrap { animation: wa-wiggle 6s ease-in-out infinite; }
+.wa-float__ch {
+  animation: wa-letter 6s infinite;
+  animation-delay: calc(var(--i) * 25ms);
+}
+
+/* Hold still while the visitor is pointing at it or tabbing to it. */
+.wa-float:hover .wa-float__mid,
+.wa-float:hover .wa-float__tail,
+.wa-float:hover .wa-float__icon-wrap,
+.wa-float:hover .wa-float__ch,
+.wa-float:focus-visible .wa-float__mid,
+.wa-float:focus-visible .wa-float__tail,
+.wa-float:focus-visible .wa-float__icon-wrap,
+.wa-float:focus-visible .wa-float__ch {
+  animation-play-state: paused;
 }
 
 /* ==========================================================================
@@ -2939,5 +3048,11 @@ a {
   .hero-streaks__s {
     animation: none !important;
     transform: translateX(120px);
+  }
+  .wa-float__mid,
+  .wa-float__tail,
+  .wa-float__icon-wrap,
+  .wa-float__ch {
+    animation: none !important;
   }
 }
