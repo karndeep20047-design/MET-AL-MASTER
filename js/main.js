@@ -447,7 +447,12 @@
   function initReveals() {
     if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') return;
 
-    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    // Below 1024px the hero photo is the full-screen background and the
+    // page's main (LCP) image. It is already painted before this deferred
+    // script runs, so fading it in would hide it again and make it blink.
+    var heroBgMode = window.matchMedia('(max-width: 1023px)').matches;
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'))
+      .filter(function (el) { return !(heroBgMode && el.classList.contains('hero__media')); });
     nodes.forEach(function (el) {
       el.style.opacity = '0';
       el.style.transform = 'translateY(28px)';
