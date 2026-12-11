@@ -2996,6 +2996,43 @@ a {
   }
 }
 
+/* Tablet (iPad portrait and up): the two-up layouts would otherwise stack,
+   because their desktop column minimums (380–440px) do not fit twice here. */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .section__header-split,
+  .about__top,
+  .stats-band__grid,
+  .carousel__slide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section__header-split {
+    gap: 24px 32px;
+  }
+
+  .about__top,
+  .stats-band__grid {
+    gap: 36px;
+  }
+
+  .carousel__slide {
+    gap: 28px;
+  }
+
+  /* Five steps: three over two, with the second row centred. */
+  .process-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .process-grid > * {
+    grid-column: span 2;
+  }
+
+  .process-grid > :nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+
 @media (max-width: 767px) {
   .contact-details {
     grid-template-columns: minmax(0, 1fr);
