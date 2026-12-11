@@ -126,6 +126,12 @@
     preEl.hidden = false;
     root.style.overflow = 'hidden';
 
+    // Last-resort safety: whatever happens (a script error, a stalled image,
+    // a browser quirk), the curtain must never keep the page hidden.
+    setTimeout(function () {
+      if (!preEl.hidden) finish();
+    }, 7000);
+
     var decodeImg = function (img) {
       if (!img) return Promise.resolve();
       var ready = (img.complete && img.naturalWidth)
@@ -207,7 +213,10 @@
         if (prefersReducedMotion || typeof preEl.animate !== 'function') {
           pin.style.opacity = '1';
           spark.style.display = 'none';
+          var faded = false;
           var fadeOut = function () {
+            if (faded) return;
+            faded = true;
             if (typeof preEl.animate === 'function') {
               var a = preEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
               anims = [a];
@@ -216,8 +225,13 @@
               finish();
             }
           };
+          // Never wait on the full page load alone: the video or the map can
+          // stall on mobile data, and 'load' would then never lift the curtain.
           if (document.readyState === 'complete') fadeOut();
-          else window.addEventListener('load', fadeOut, { once: true });
+          else {
+            window.addEventListener('load', fadeOut, { once: true });
+            setTimeout(fadeOut, 1200);
+          }
           return;
         }
 
