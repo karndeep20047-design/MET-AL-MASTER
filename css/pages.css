@@ -1,6 +1,7 @@
 /* ==========================================================================
    Met-Al Master — standalone utility pages (404, coming soon)
    Same tokens as css/styles.css, kept small so these pages load instantly.
+   One quiet, centred message: label, heading, one line, one action.
    ========================================================================== */
 
 :root {
@@ -10,9 +11,6 @@
   --fg: #0B0B0C;
   --sub: #55595F;
   --line: #D9DADC;
-  --ghost: #ECEDEE;
-  --outline: #A4A8AE;
-  --gear-op: 0.07;
   --font-display: 'Saira', sans-serif;
   --font-body: 'Barlow', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
@@ -25,9 +23,6 @@
   --fg: #FFFFFF;
   --sub: #A4A8AE;
   --line: #26282C;
-  --ghost: #151619;
-  --outline: #3D4146;
-  --gear-op: 0.09;
   color-scheme: dark;
 }
 
@@ -45,7 +40,6 @@ body {
   color: var(--fg);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 img { display: block; max-width: 100%; }
@@ -80,9 +74,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Header ------------------------------------------------------------------ */
 
-.pg-head {
-  border-bottom: 1px solid var(--line);
-}
+.pg-head { border-bottom: 1px solid var(--line); }
 
 .pg-head .pg-wrap {
   display: flex;
@@ -106,43 +98,26 @@ a { color: inherit; text-decoration: none; }
   padding: 10px 0;
 }
 
-/* Main -------------------------------------------------------------------- */
+/* Message ----------------------------------------------------------------- */
 
 .pg-main {
-  position: relative;
   flex: 1;
   display: flex;
   align-items: center;
-  overflow: hidden;
-  padding: clamp(40px, 8vh, 96px) 0;
-}
-
-.pg-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 48px;
-  align-items: center;
-}
-
-@media (min-width: 1000px) {
-  .pg-body {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(48px, 6vw, 96px);
-  }
+  justify-content: center;
+  padding: 48px var(--pad) 12vh;
 }
 
 .pg-copy {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+  align-items: center;
+  gap: 20px;
+  max-width: 560px;
+  text-align: center;
 }
 
-/* CAD-style dimension label above the heading */
 .pg-code {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin: 0;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -151,22 +126,12 @@ a { color: inherit; text-decoration: none; }
   color: var(--sub);
 }
 
-.pg-code::before {
-  content: '';
-  width: 44px;
-  height: 9px;
-  border-left: 1px solid var(--red);
-  border-right: 1px solid var(--red);
-  background: linear-gradient(var(--red), var(--red)) center / 100% 1px no-repeat;
-}
-
 .pg-title {
   margin: 0;
-  max-width: 14ch;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(40px, 6.4vw, 76px);
-  line-height: 1.05;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -174,8 +139,7 @@ a { color: inherit; text-decoration: none; }
 
 .pg-lead {
   margin: 0;
-  max-width: 46ch;
-  font-size: clamp(17px, 1.4vw, 19px);
+  font-size: 18px;
   line-height: 1.6;
   color: var(--sub);
 }
@@ -183,9 +147,10 @@ a { color: inherit; text-decoration: none; }
 .pg-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 12px 28px;
-  margin-top: 8px;
+  gap: 8px 28px;
+  margin-top: 12px;
 }
 
 .pg-link {
@@ -203,137 +168,7 @@ a { color: inherit; text-decoration: none; }
   text-underline-offset: 6px;
 }
 
-/* Laser plate ------------------------------------------------------------- */
-
-.pg-figure {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  animation-delay: 0.1s;
-}
-
-.plate { position: relative; }
-
-.plate__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.plate__sparks {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.plate__dims line {
-  stroke: var(--sub);
-  stroke-width: 1;
-}
-
-.plate__arrow { fill: var(--sub); }
-
-.plate__dims text {
-  fill: var(--sub);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.12em;
-}
-
-.plate__bolt {
-  fill: var(--bg);
-  stroke: #6E747C;
-  stroke-width: 1.5;
-}
-
-.part__hole {
-  fill: var(--bg);
-  stroke: #2B2E33;
-  stroke-width: 2;
-  opacity: 0;
-}
-
-.part.is-cut .part__hole { opacity: 1; }
-
-/* The cut-out part drops away under gravity, then fades. */
-.part__slug {
-  transform-box: fill-box;
-  transform-origin: 50% 40%;
-  transition:
-    transform 0.95s cubic-bezier(0.55, 0, 0.95, 0.5),
-    opacity 0.4s ease 0.55s;
-}
-
-.part__slug.is-dropped {
-  transform: translateY(300px) rotate(var(--rot, 8deg));
-  opacity: 0;
-}
-
-/* Kerf line: drawn by the laser (stroke-dashoffset, set from JS; a small,
-   one-shot SVG exception to the transform/opacity-only rule), then it
-   cools and fades once the part has dropped. */
-.part__cut {
-  fill: none;
-  stroke: var(--red);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-  transition: opacity 1.4s ease 0.3s;
-}
-
-.part__cut.is-done { opacity: 0; }
-.part--wip .part__cut.is-done { opacity: 1; }
-
-.part__ghost {
-  fill: none;
-  stroke: #2B2E33;
-  opacity: 0.85;
-}
-
-.plate__laser {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.plate__laser.is-on { opacity: 1; }
-
-.plate__laser-glow {
-  fill: var(--red);
-  opacity: 0.22;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.plate__laser-ring {
-  fill: none;
-  stroke: var(--red);
-  stroke-width: 1.5;
-}
-
-.plate__laser-cross {
-  stroke: var(--red);
-  stroke-width: 1.5;
-}
-
-.plate__laser-core { fill: #FFFFFF; }
-
-@keyframes plate-flicker {
-  from { transform: scale(0.8); opacity: 0.35; }
-  to { transform: scale(1.25); opacity: 0.6; }
-}
-
-@keyframes plate-idle {
-  0%, 100% { transform: scale(0.9); opacity: 0.2; }
-  50% { transform: scale(1.35); opacity: 0.45; }
-}
-
-.plate__laser.is-firing .plate__laser-glow { animation: plate-flicker 0.09s linear infinite alternate; }
-.plate__laser.is-idle .plate__laser-glow { animation: plate-idle 1.4s ease-in-out infinite; }
-
-/* Buttons (same spec as the main site) */
+/* Button (same spec as the main site) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -348,127 +183,45 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
   white-space: nowrap;
   touch-action: manipulation;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease-out;
+  transition: background-color 0.2s ease, transform 0.14s ease-out;
 }
 
 .btn:active { transform: scale(0.98); }
 
 .btn--primary { background: var(--red); color: #FFFFFF; }
 
-.btn--outline {
-  color: var(--fg);
-  box-shadow: inset 0 0 0 1.5px var(--outline);
-}
-
 .btn__arrow { transition: transform 0.25s ease; }
 
 @media (hover: hover) and (pointer: fine) {
   .btn--primary:hover { background: var(--red-hover); }
-  .btn--outline:hover { box-shadow: inset 0 0 0 1.5px var(--fg); }
   .btn:hover .btn__arrow { transform: translateX(5px); }
   .pg-head__link:hover { color: var(--fg); }
   .pg-link:hover { color: var(--red); }
 }
 
-/* Footer: the Blade leading into a red band, as under the home hero ------ */
-
-.pg-blade {
-  height: 32px;
-  margin-left: auto;
-  width: 70%;
-  background: var(--red);
-  clip-path: polygon(0 100%, 84% 0, 88% 0, 100% 100%);
-  transform: translateY(1px);
-}
-
-.pg-foot {
-  background: var(--red);
-  color: #FFFFFF;
-}
-
-.pg-foot .pg-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  padding-top: 18px;
-  padding-bottom: 18px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.pg-foot a { text-decoration: underline; text-underline-offset: 3px; }
-
-/* Entrance ---------------------------------------------------------------- */
+/* Entrance: a short, single fade-up ---------------------------------------- */
 
 @keyframes pg-in {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 
-.pg-copy > *, .pg-figure { animation: pg-in 0.6s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
-.pg-copy > :nth-child(2) { animation-delay: 0.06s; }
-.pg-copy > :nth-child(3) { animation-delay: 0.12s; }
-.pg-copy > :nth-child(4) { animation-delay: 0.18s; }
-.pg-copy > :nth-child(5) { animation-delay: 0.24s; }
+.pg-copy { animation: pg-in 0.5s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 
-/* Phones and tablets: one screen, no scrolling. The plate takes whatever
-   height is left after the copy and scales down to fit. Below ~560px tall
-   the page is allowed to scroll rather than crush the content. */
-@media (max-width: 999px) {
-  body {
-    height: 100vh;
-    height: 100svh;
-    min-height: 560px;
-  }
-
-  .pg-main {
-    align-items: stretch;
-    min-height: 0;
-    padding: clamp(20px, 4svh, 40px) 0 clamp(12px, 2svh, 24px);
-  }
-
-  .pg-body {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(16px, 3svh, 32px);
-    min-height: 0;
-  }
-
-  .pg-copy { gap: clamp(12px, 2svh, 20px); }
-
-  .pg-figure {
-    flex: 1 1 0;
-    min-height: 0;
-    justify-content: center;
-  }
-
-  .plate {
-    height: 100%;
-    max-height: 420px;
-  }
-
-  .plate__svg { height: 100%; }
-}
+/* Phones ------------------------------------------------------------------ */
 
 @media (max-width: 640px) {
   .pg-head .pg-wrap { height: 64px; }
   .pg-logo img { height: 40px; }
-  .pg-title { font-size: clamp(34px, 10vw, 44px); }
+  .pg-main { padding-bottom: 10vh; }
+  .pg-copy { gap: 16px; }
   .pg-lead { font-size: 16px; }
-  .pg-actions { width: 100%; gap: 4px; flex-direction: column; align-items: stretch; margin-top: 4px; }
+  .pg-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 4px; margin-top: 8px; }
   .pg-actions .btn { width: 100%; }
   .pg-link { justify-content: center; min-height: 44px; }
-  .pg-blade { height: 20px; }
-  .pg-foot .pg-wrap { justify-content: center; padding-top: 14px; padding-bottom: 14px; }
-  .pg-foot .pg-wrap > span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .part__slug, .part__cut, .plate__laser { transition: none; }
-  .plate__laser-glow { animation: none !important; }
-  .pg-copy > *, .pg-figure { animation: none; }
+  .pg-copy { animation: none; }
   .btn, .btn__arrow { transition: none; }
 }
